@@ -1,0 +1,1639 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ZenCode VIP · 甲申丁卯坤造 · 典藏融合版</title><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet"><style>
+:root{
+  --p:#7FB87A; --pb:#A8D4A3;
+  --pd:rgba(127,184,122,0.15); --pg:rgba(127,184,122,0.3);
+  --bg:#060C08; --bg2:#0C1610;
+  --text:#E2EDE0; --text-d:rgba(226,237,224,0.65);
+  --wood:#6DB56A; --fire:#D95C43; --earth:#B8A385; --metal:#C2C8D1; --water:#5C82A6;
+  --wood-bright:#88D480; --wood-pale:#C8E8C5;
+  --sun:#B8D860; --mist:rgba(100,180,90,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--text);font-family:'Noto Serif SC',serif;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,0.3)}
+::-webkit-scrollbar-thumb{background:rgba(127,184,122,0.4);border-radius:2px}
+
+/* ── 柳枝层 ── */
+#willowLayer{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+#cvBg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#cvForest{position:fixed;bottom:0;left:0;width:100%;height:55vh;z-index:2;pointer-events:none;opacity:0.85}
+#paperCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:3;pointer-events:none;opacity:0.2}
+
+.willow-branch{position:absolute;top:-10px;transform-origin:top center;animation:willo-sway var(--sw,6s) ease-in-out infinite var(--sd,0s)}
+@keyframes willo-sway{
+  0%,100%{transform:rotate(var(--ra,-3deg)) scaleX(1)}
+  33%{transform:rotate(var(--rb,4deg)) scaleX(0.98) translateX(2px)}
+  66%{transform:rotate(calc(var(--ra,-3deg) - 1deg)) scaleX(1.01) translateX(-1px)}
+}
+.willow-strand{position:absolute;width:1px;border-radius:1px;transform-origin:top center;animation:strand-drift var(--ds,4s) ease-in-out infinite var(--dd,0s)}
+@keyframes strand-drift{
+  0%,100%{transform:skewX(0deg) rotate(0deg)}
+  50%{transform:skewX(var(--sk,2deg)) rotate(var(--sr,1deg))}
+}
+.leaf-particle{position:absolute;width:6px;height:3px;border-radius:50% 50% 50% 0;animation:leaf-fall linear infinite;opacity:0;pointer-events:none}
+@keyframes leaf-fall{
+  0%{opacity:0;transform:translateY(-20px) rotate(0deg)}
+  10%{opacity:0.7}
+  90%{opacity:0.4}
+  100%{opacity:0;transform:translateY(100vh) rotate(720deg) translateX(var(--lx,40px))}
+}
+.light-dapple{position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(180,230,120,0.18) 0%,transparent 70%);animation:dapple-pulse var(--dp,5s) ease-in-out infinite var(--dof,0s);pointer-events:none}
+@keyframes dapple-pulse{0%,100%{opacity:0.4;transform:scale(1)}50%{opacity:0.9;transform:scale(1.15)}}
+
+.top-bar{position:fixed;top:0;left:0;right:0;z-index:990;height:52px;background:rgba(6,12,8,0.88);border-bottom:1px solid rgba(127,184,122,0.25);backdrop-filter:blur(24px);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.top-logo{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;color:var(--pb);letter-spacing:0.2em}
+.top-right{font-family:'Noto Sans SC',sans-serif;font-size:0.6rem;letter-spacing:0.28em;color:rgba(168,212,163,0.5)}
+.audio-btn{position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:rgba(6,12,8,0.9);border:1px solid rgba(127,184,122,0.5);color:var(--pb);font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:990;box-shadow:0 0 20px rgba(110,180,100,0.2);transition:all .3s}
+.audio-btn:hover{transform:scale(1.08);box-shadow:0 0 32px rgba(110,180,100,0.4);border-color:var(--pb)}
+.audio-hint{position:fixed;bottom:24px;right:92px;background:rgba(6,12,8,0.92);border:1px solid rgba(127,184,122,0.35);padding:10px 36px 10px 16px;border-radius:8px;font-family:'Noto Sans SC',sans-serif;color:var(--pb);z-index:990;backdrop-filter:blur(24px);display:flex;align-items:center;gap:10px;animation:ahint 3s ease-in-out infinite}
+.audio-hint::after{content:'';position:absolute;right:-6px;top:50%;transform:translateY(-50%);border:6px solid transparent;border-left-color:rgba(127,184,122,0.35)}
+@keyframes ahint{0%,100%{opacity:0.6}50%{opacity:1}}
+.audio-hint-close{position:absolute;top:6px;right:8px;width:18px;height:18px;border-radius:50%;background:rgba(127,184,122,0.15);border:none;color:rgba(200,230,195,0.6);font-size:0.65rem;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.audio-hint-icon{font-size:0.95rem;animation:abounce 1.4s ease-in-out infinite;display:inline-block}
+@keyframes abounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.audio-hint-main{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;display:block;color:#C8E8C5}
+.audio-hint-sub{font-size:0.58rem;opacity:0.6;display:block;margin-top:2px;letter-spacing:0.05em}
+
+#global-tooltip{
+  position:fixed;background:rgba(6,12,8,0.96);backdrop-filter:blur(24px);
+  border:1px solid rgba(127,184,122,0.5);
+  box-shadow:0 16px 40px rgba(0,0,0,0.8),0 0 30px rgba(110,180,90,0.15),inset 0 0 20px rgba(110,180,90,0.06);
+  padding:16px 20px;border-radius:8px;font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;color:#E2EDE0;
+  max-width:290px;line-height:1.8;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity 0.22s ease,transform 0.22s ease,visibility 0.22s;z-index:10000;left:0;top:0;
+}
+#global-tooltip.active{opacity:1;visibility:visible;transform:translateY(0)}
+
+.authority-box{background:rgba(10,20,12,0.7);border:1px solid rgba(127,184,122,0.22);border-radius:6px;padding:24px 28px;margin:18px 0;box-shadow:inset 0 0 24px rgba(0,0,0,0.5)}
+.authority-box-hd{font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;letter-spacing:0.22em;color:var(--pb);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.authority-box-hd::before{content:'▍';color:var(--wood);opacity:0.7}
+.authority-item{display:flex;gap:14px;margin-bottom:12px;align-items:flex-start}
+.authority-item:last-child{margin-bottom:0}
+.authority-num{font-family:'Noto Sans SC',sans-serif;font-size:0.68rem;color:var(--pb);opacity:0.7;flex-shrink:0;width:22px;text-align:right;padding-top:3px}
+.authority-text{font-size:0.87rem;line-height:1.95;color:rgba(226,237,224,0.85);font-family:'Noto Sans SC',sans-serif;font-weight:300}
+
+.container{position:relative;z-index:4;max-width:960px;margin:0 auto;padding:0 28px 140px}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 0 40px;position:relative}
+.hero-tag{font-family:'Noto Sans SC',sans-serif;font-size:0.6rem;letter-spacing:0.55em;color:rgba(200,230,195,0.6);margin-bottom:28px;display:flex;align-items:center;gap:16px}
+.hero-tag::before,.hero-tag::after{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(127,184,122,0.6))}
+.hero-tag::after{transform:scaleX(-1)}
+
+.hero-emblem{font-family:'Ma Shan Zheng',cursive;font-size:clamp(8rem,20vw,14rem);color:rgba(109,181,106,0.95);line-height:1;margin-bottom:24px;text-shadow:0 0 28px rgba(109,181,106,0.5),0 0 60px rgba(109,181,106,0.25),0 0 120px rgba(60,140,55,0.15);animation:emblem-breathe 4.5s ease-in-out infinite;position:relative;z-index:3}
+/* 柳条横飞替换刀光 */
+.hero-emblem::before,.hero-emblem::after{
+  content:''; position:absolute; top:55%;
+  width:120px; height:2px;
+  background:linear-gradient(90deg,transparent,rgba(168,212,163,0.9),transparent);
+  box-shadow:0 0 12px 3px rgba(127,184,122,0.5),0 4px 0 0 rgba(80,160,75,0.2);
+  border-radius:2px;
+  animation:willow-flash 5s infinite ease-in-out;
+}
+.hero-emblem::before{left:-60px;transform:translateY(-50%) rotate(-8deg)}
+.hero-emblem::after{right:-60px;transform:translateY(-50%) rotate(8deg);animation-delay:0.6s}
+@keyframes emblem-breathe{0%,100%{opacity:0.88;transform:scale(1)}50%{opacity:1;transform:scale(1.025);text-shadow:0 0 40px rgba(109,181,106,0.7),0 0 80px rgba(109,181,106,0.35),0 0 140px rgba(60,140,55,0.2)}}
+@keyframes willow-flash{0%,60%,100%{opacity:0;width:40px}75%{opacity:1;width:120px}88%{opacity:0.5;width:100px}}
+
+.hero-name-row{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.1rem,2.3vw,1.6rem);color:rgba(226,237,224,0.95);letter-spacing:0.28em;margin-bottom:8px}
+.hero-sub{font-family:'Noto Sans SC',sans-serif;font-size:0.7rem;letter-spacing:0.45em;color:var(--pb);opacity:0.9;margin-bottom:36px}
+
+.birth-bar{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.22);border-radius:44px;padding:12px 32px;margin-bottom:44px;backdrop-filter:blur(20px);box-shadow:0 12px 40px rgba(0,0,0,0.5),inset 0 0 24px rgba(110,180,90,0.06);font-family:'Noto Sans SC',sans-serif;font-size:0.75rem;letter-spacing:0.1em;color:#B8D4B5}
+.birth-bar .dot{color:var(--pb);font-size:0.4rem;opacity:0.6}
+.birth-bar .hl{color:var(--pb);font-weight:500}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:36px;width:100%;max-width:640px}
+.pillar{display:flex;flex-direction:column;align-items:center;background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.15);padding:20px 12px;border-radius:6px;backdrop-filter:blur(20px);transition:all .4s;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.35)}
+.pillar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,var(--wood),transparent);opacity:0;transition:opacity .4s}
+.pillar:hover{border-color:rgba(127,184,122,0.45);transform:translateY(-5px);background:rgba(127,184,122,0.1);box-shadow:0 16px 40px rgba(0,0,0,0.5)}
+.pillar:hover::before{opacity:1}
+.pillar.day-master{border-color:rgba(109,181,106,0.6);background:rgba(109,181,106,0.12);box-shadow:inset 0 0 32px rgba(109,181,106,0.18),0 0 0 1px rgba(109,181,106,0.25);animation:kuigangPulse 3.5s ease-in-out infinite}
+@keyframes kuigangPulse{0%,100%{box-shadow:inset 0 0 32px rgba(109,181,106,0.18),0 0 0 1px rgba(109,181,106,0.25),0 0 0 0 rgba(109,181,106,0)}50%{box-shadow:inset 0 0 48px rgba(109,181,106,0.3),0 0 0 1px rgba(109,181,106,0.4),0 0 28px 6px rgba(109,181,106,0.15)}}
+.p-lbl{font-size:0.58rem;letter-spacing:0.25em;color:rgba(200,230,195,0.5);margin-bottom:8px;font-family:'Noto Sans SC',sans-serif}
+.p-tg-god{font-size:0.6rem;color:var(--pb);margin-bottom:6px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;white-space:nowrap}
+.p-tg{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;margin-bottom:6px}
+.p-dz{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1}
+.p-dz-god{font-size:0.6rem;color:var(--pb);margin-top:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;white-space:nowrap}
+.p-hidden{font-size:0.52rem;color:rgba(200,230,195,0.6);margin-top:6px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.05em;border-top:1px solid rgba(127,184,122,0.2);padding-top:6px;width:100%;text-align:center;line-height:1.4}
+.p-nayin{font-size:0.5rem;color:rgba(168,212,163,0.85);margin-top:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em;background:rgba(127,184,122,0.12);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.c-wood{color:var(--wood)}.c-fire{color:var(--fire)}.c-earth{color:var(--earth)}.c-metal{color:var(--metal)}.c-water{color:var(--water)}
+
+.section{padding:82px 0;border-top:1px solid rgba(127,184,122,0.08)}
+.sec-hd{display:flex;align-items:flex-start;gap:22px;margin-bottom:48px}
+.sec-num{font-family:'Ma Shan Zheng',cursive;font-size:3rem;color:var(--pb);opacity:0.4;line-height:1;flex-shrink:0;padding-top:4px}
+.sec-ti-wrap{flex:1}
+.sec-ti{font-size:1.38rem;font-weight:600;color:var(--pb);letter-spacing:0.09em;line-height:1.4}
+.sec-en{font-size:0.6rem;letter-spacing:0.36em;color:var(--pb);opacity:0.6;font-family:'Noto Sans SC',sans-serif;margin-top:5px;text-transform:uppercase}
+.sec-intro{font-size:0.92rem;line-height:2.25;color:rgba(200,230,195,0.75);margin-top:12px;font-family:'Noto Sans SC',sans-serif;font-weight:300;letter-spacing:0.02em}
+
+.card{background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.12);border-radius:6px;padding:36px 40px;margin-bottom:18px;position:relative;overflow:hidden;backdrop-filter:blur(24px);transition:border-color .4s,box-shadow .4s}
+.card:hover{border-color:rgba(127,184,122,0.35);box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--wood) 28%,var(--pb) 72%,transparent)}
+.card-ti{font-size:1.04rem;color:var(--pb);font-weight:600;margin-bottom:20px;letter-spacing:0.05em;display:flex;align-items:center;gap:9px;line-height:1.5}
+.card-ti::before{content:'◆';font-size:0.38rem;color:var(--wood);flex-shrink:0}
+.card p{font-size:0.94rem;line-height:2.3;color:rgba(200,230,195,0.88);font-weight:300;margin-bottom:14px;text-align:justify;letter-spacing:0.02em}
+.card p:last-child{margin-bottom:0}
+.card strong{color:var(--pb);font-weight:500}
+.quote{border-left:2px solid var(--wood);padding:14px 20px;margin:14px 0 20px;background:rgba(109,181,106,0.06);font-family:'Noto Serif SC',serif;font-style:italic;color:rgba(200,230,195,0.85);font-size:0.88rem;line-height:2.05;letter-spacing:0.05em}
+
+.hl-fire{background:linear-gradient(135deg,rgba(127,184,122,0.08),rgba(127,184,122,0.02));border:1px solid rgba(127,184,122,0.3);border-left:4px solid var(--wood);border-radius:4px;padding:22px 26px;margin:20px 0;font-size:0.9rem;line-height:2.1;color:rgba(220,240,215,0.92)}
+
+.video-box{position:relative;width:100%;border-radius:6px;overflow:hidden;border:1px solid rgba(127,184,122,0.2);background:rgba(6,12,8,0.6);box-shadow:0 8px 24px rgba(0,0,0,0.5);margin-top:24px}
+.video-box video{display:block;width:100%;height:auto;max-height:480px;object-fit:cover;outline:none}
+.video-fallback{padding:40px;text-align:center;color:rgba(200,230,195,0.5);font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;line-height:2}
+.video-fallback-icon{font-size:2.5rem;margin-bottom:12px;opacity:0.4;display:block}
+
+/* ══ 五行模块标题与力量分布卡片 ══ */
+.wx-sec-title { font-size: 0.95rem; color: var(--pb); font-weight: 600; margin-bottom: 16px; letter-spacing: 0.05em; display: flex; align-items: center; gap: 8px; }
+.wx-sec-title::before { content: '◆'; font-size: 0.6rem; color: var(--wood); }
+
+.wx-power-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 36px; }
+.wx-power-card { background: rgba(12,22,16,0.5); border: 1px solid rgba(127,184,122,0.12); border-radius: 8px; padding: 24px 10px; text-align: center; transition: all .3s; backdrop-filter: blur(16px); }
+.wx-power-card:hover { border-color: rgba(127,184,122,0.35); background: rgba(12,22,16,0.8); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.wx-p-char { font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; margin-bottom: 6px; line-height: 1; }
+.wx-p-god { font-family: 'Noto Sans SC', sans-serif; font-size: 0.65rem; color: rgba(200,230,195,0.5); margin-bottom: 20px; letter-spacing: 0.05em; }
+.wx-p-bar { width: 65%; height: 3px; background: rgba(255,255,255,0.06); margin: 0 auto 14px; border-radius: 2px; position: relative; }
+.wx-p-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 2px; box-shadow: 0 0 10px currentColor; }
+.wx-p-desc { font-family: 'Noto Sans SC', sans-serif; font-size: 0.75rem; color: rgba(200,230,195,0.85); font-weight: 500; letter-spacing: 0.1em; }
+
+.wx-canvas-wrap { background: rgba(12,22,16,0.65); border: 1px solid rgba(127,184,122,0.15); border-radius: 8px; padding: 32px; margin: 0 0 24px 0; position: relative; backdrop-filter: blur(24px); }
+
+.wx-legend{display:flex;gap:18px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.wx-legend-item{display:flex;align-items:center;gap:7px;font-family:'Noto Sans SC',sans-serif;font-size:0.7rem;color:rgba(200,230,195,0.7)}
+.wx-legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.wx-note{font-family:'Noto Sans SC',sans-serif;font-size:0.66rem;color:rgba(200,230,195,0.38);text-align:center;margin-top:10px;letter-spacing:0.12em}
+
+.tg-chart-box{background:rgba(10,18,12,0.65);border:1px solid rgba(127,184,122,0.15);border-radius:8px;padding:32px 36px;margin:24px 0;backdrop-filter:blur(16px)}
+.tg-row{display:flex;align-items:center;margin-bottom:12px;gap:16px}
+.tg-row:last-child{margin-bottom:0}
+.tg-label-wrap{width:105px;flex-shrink:0;text-align:right}
+.tg-label{font-size:0.8rem;color:var(--pb);font-weight:500;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tg-sub{font-size:0.55rem;font-family:'Noto Sans SC',sans-serif;color:rgba(200,230,195,0.5);letter-spacing:0.05em;white-space:nowrap}
+.tg-track{flex-grow:1;height:8px;background:rgba(0,0,0,0.4);border-radius:4px;position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.03)}
+.tg-fill{height:100%;border-radius:4px;position:relative;transition:width 1.2s cubic-bezier(0.2,0.8,0.2,1)}
+.tg-fill::after{content:'';position:absolute;top:0;right:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4));border-radius:0 4px 4px 0}
+.tg-fill.fire{background:linear-gradient(90deg,rgba(217,92,67,0.4),var(--fire));box-shadow:0 0 15px rgba(217,92,67,0.5)}
+.tg-fill.water{background:linear-gradient(90deg,rgba(92,130,166,0.4),var(--water));box-shadow:0 0 15px rgba(92,130,166,0.5)}
+.tg-fill.metal{background:linear-gradient(90deg,rgba(194,200,209,0.3),var(--metal));box-shadow:0 0 15px rgba(194,200,209,0.4)}
+.tg-fill.wood{background:linear-gradient(90deg,rgba(109,181,106,0.4),var(--wood));box-shadow:0 0 15px rgba(109,181,106,0.5)}
+.tg-fill.earth{background:linear-gradient(90deg,rgba(184,163,133,0.4),var(--earth));box-shadow:0 0 15px rgba(184,163,133,0.5)}
+.tg-pct{width:40px;flex-shrink:0;font-family:'Noto Sans SC',sans-serif;font-size:0.8rem;color:#E2EDE0;font-weight:600;text-align:left}
+
+.bone-wrap{display:flex;align-items:center;gap:40px;padding:36px;background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.15);border-radius:6px;margin:28px 0;backdrop-filter:blur(16px)}
+.bone-num-wrap{text-align:center;flex-shrink:0}
+.bone-num{font-family:'Ma Shan Zheng',cursive;font-size:4.5rem;color:var(--pb);line-height:1;text-shadow:0 0 30px rgba(127,184,122,0.3)}
+.bone-unit{font-size:1.2rem;color:var(--pb);font-family:'Noto Serif SC',serif;margin:0 4px}
+.bone-body p{font-size:0.94rem;line-height:2.35;color:rgba(200,230,195,0.88);font-weight:300}
+
+.oppo-box{background:linear-gradient(135deg,rgba(109,181,106,0.09),rgba(109,181,106,0.02));border:1px solid rgba(109,181,106,0.35);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.oppo-box h3{color:var(--wood);font-size:1.04rem;margin-bottom:20px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px}
+.warn-box{background:linear-gradient(135deg,rgba(184,163,133,0.08),rgba(184,163,133,0.02));border:1px solid rgba(184,163,133,0.3);border-radius:6px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(20px)}
+.warn-box h3{color:var(--earth);font-size:1.04rem;margin-bottom:20px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px}
+
+.romance-timeline{margin:28px 0}
+.rt-title{font-size:0.95rem;color:var(--pb);font-weight:600;margin-bottom:18px;letter-spacing:0.06em;display:flex;align-items:center;gap:9px}
+.rt-title::before{content:'❧';color:var(--wood);font-size:0.75rem;flex-shrink:0}
+.rt-items{display:flex;flex-direction:column;gap:0}
+.rt-item{display:flex;gap:0;position:relative}
+.rt-line{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+.rt-dot{width:12px;height:12px;border-radius:50%;border:2px solid;flex-shrink:0;margin-top:3px;position:relative;z-index:1}
+.rt-dot.high{border-color:var(--fire);background:rgba(217,92,67,0.3);box-shadow:0 0 10px rgba(217,92,67,0.4)}
+.rt-dot.mid{border-color:var(--wood);background:rgba(109,181,106,0.3)}
+.rt-dot.low{border-color:rgba(184,163,133,0.5);background:rgba(184,163,133,0.15)}
+.rt-connector{flex:1;width:2px;background:linear-gradient(180deg,rgba(127,184,122,0.5),rgba(127,184,122,0.1));margin:2px 0}
+.rt-item:last-child .rt-connector{display:none}
+.rt-content{flex:1;padding:0 0 24px 16px}
+.rt-year{font-size:0.78rem;color:var(--pb);font-family:'Noto Sans SC',sans-serif;letter-spacing:0.15em;margin-bottom:4px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rt-gz{font-family:'Ma Shan Zheng',cursive;font-size:1rem;color:var(--pb);margin-bottom:6px}
+.rt-desc{font-size:0.84rem;color:rgba(200,230,195,0.82);line-height:1.95;font-family:'Noto Sans SC',sans-serif;font-weight:300}
+.rt-tag{display:inline-block;font-size:0.55rem;letter-spacing:0.15em;padding:2px 8px;border-radius:3px;margin-top:2px;font-family:'Noto Sans SC',sans-serif;vertical-align:middle;white-space:nowrap}
+.rt-tag.hot{background:rgba(217,92,67,0.18);color:#F0E1E1;border:1px solid rgba(217,92,67,0.4)}
+.rt-tag.warm{background:rgba(109,181,106,0.15);color:#D8EED5;border:1px solid rgba(109,181,106,0.4)}
+
+.strat-list{list-style:none}
+.strat-list li{font-size:0.92rem;line-height:2.15;color:rgba(200,230,195,0.88);font-weight:300;padding-left:20px;position:relative;margin-bottom:12px;letter-spacing:0.02em}
+.strat-list li:last-child{margin-bottom:0}
+.strat-list li::before{content:'▸';position:absolute;left:0;top:0;font-size:0.95rem;color:var(--wood)}
+
+.romance-diagram{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+.romance-box{background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.15);border-radius:6px;padding:26px;backdrop-filter:blur(24px);transition:border-color .4s}
+.romance-box:hover{border-color:rgba(127,184,122,0.4)}
+.romance-box-ti{font-size:0.92rem;color:var(--pb);font-weight:600;margin-bottom:16px;letter-spacing:0.06em;display:flex;align-items:center;gap:7px}
+.romance-box-ti::before{content:'❧';color:var(--wood);font-size:0.75rem;opacity:0.85;flex-shrink:0}
+.romance-box p{font-size:0.86rem;line-height:2.05;color:rgba(200,230,195,0.88);font-family:'Noto Sans SC',sans-serif;font-weight:300}
+
+.wealth-tier{display:flex;align-items:stretch;gap:0;margin:24px 0;border:1px solid rgba(127,184,122,0.2);border-radius:6px;overflow:hidden;background:rgba(12,22,16,0.65);backdrop-filter:blur(24px)}
+.wealth-tier-bar{width:6px;background:linear-gradient(180deg,var(--fire) 0%,var(--earth) 50%,var(--wood) 100%);flex-shrink:0}
+.wealth-tier-body{padding:30px 36px;flex:1}
+.wealth-tier-body p{font-size:0.94rem;line-height:2.25;color:rgba(200,230,195,0.88);font-family:'Noto Sans SC',sans-serif;font-weight:300;margin-bottom:12px}
+
+.wealth-levels{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+.wl-item{padding:24px 20px;border:1px solid rgba(127,184,122,0.15);border-radius:6px;background:rgba(12,22,16,0.88);transition:border-color .3s;position:relative;overflow:hidden}
+.wl-item:hover{border-color:var(--pb)}
+.wl-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--wood) 50%,transparent)}
+.wl-phase{font-family:'Noto Sans SC',sans-serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--pb);margin-bottom:12px;opacity:0.6}
+.wl-val{font-family:'Ma Shan Zheng',cursive;font-size:1.4rem;color:var(--pb);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.wl-val::after{content:'';flex-grow:1;height:1px;background:rgba(127,184,122,0.2)}
+.wl-desc{font-size:0.85rem;color:rgba(200,230,195,0.85);font-family:'Noto Sans SC',sans-serif;line-height:1.9;font-weight:300}
+
+.wealth-stages{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.ws-item{padding:22px 18px;border:1px solid rgba(127,184,122,0.15);border-radius:6px;background:rgba(12,22,16,0.88);position:relative;overflow:hidden;transition:all .35s}
+.ws-item:hover{border-color:rgba(127,184,122,0.4);transform:translateY(-3px)}
+.ws-item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.ws-item.s1::after{background:linear-gradient(90deg,var(--metal),transparent)}
+.ws-item.s2::after{background:linear-gradient(90deg,var(--water),transparent)}
+.ws-item.s3::after{background:linear-gradient(90deg,var(--wood),transparent)}
+.ws-stage{font-size:0.58rem;letter-spacing:0.22em;color:rgba(200,230,195,0.4);font-family:'Noto Sans SC',sans-serif;margin-bottom:8px}
+.ws-name{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;color:var(--pb);margin-bottom:10px}
+.ws-desc{font-size:0.82rem;color:rgba(200,230,195,0.85);line-height:1.9;font-family:'Noto Sans SC',sans-serif;font-weight:300}
+
+.ss-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.ss-item{border:1px solid rgba(127,184,122,0.15);border-radius:6px;padding:26px;background:rgba(12,22,16,0.88);transition:all .35s;backdrop-filter:blur(24px)}
+.ss-item:hover{border-color:rgba(127,184,122,0.45);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.ss-name{font-size:1.05rem;color:var(--pb);font-weight:600;margin-bottom:6px;letter-spacing:0.05em;display:flex;align-items:center;gap:7px}
+.ss-name::before{content:'◈';font-size:0.48rem;color:var(--wood);flex-shrink:0}
+.ss-rule{font-size:0.7rem;color:rgba(200,230,195,0.45);font-family:'Noto Sans SC',sans-serif;margin-bottom:14px;letter-spacing:0.05em;border-bottom:1px dashed rgba(127,184,122,0.2);padding-bottom:10px}
+.ss-desc{font-size:0.88rem;color:rgba(200,230,195,0.88);line-height:2.1;font-family:'Noto Sans SC',sans-serif;font-weight:300}
+
+.yun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px;margin-top:24px}
+.yun-card{background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.15);border-radius:6px;padding:22px 16px;position:relative;transition:all .35s;backdrop-filter:blur(24px);display:flex;flex-direction:column}
+.yun-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+.yun-card.current::after{content:'▶ 当前大运';position:absolute;top:8px;right:9px;font-size:0.56rem;color:inherit;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.08em}
+.yun-age{font-size:0.6rem;color:var(--pb);opacity:0.8;margin-bottom:8px;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.12em}
+.yun-stem{font-family:'Ma Shan Zheng',cursive;font-size:2.1rem;line-height:1;margin-bottom:12px;display:flex;gap:4px}
+.yun-desc{font-size:0.76rem;color:rgba(200,230,195,0.88);line-height:1.85;font-family:'Noto Sans SC',sans-serif;flex-grow:1;font-weight:300}
+.yun-quality{display:inline-block;font-size:0.56rem;letter-spacing:0.12em;padding:3px 7px;border-radius:3px;margin-top:9px;font-family:'Noto Sans SC',sans-serif}
+.q-great{background:rgba(109,181,106,0.2);color:#D8EED5;border:1px solid rgba(109,181,106,0.4)}
+.q-good{background:rgba(127,184,122,0.12);color:#E2EDE0;border:1px solid rgba(127,184,122,0.3)}
+.q-warn{background:rgba(92,130,166,0.2);color:#DCE6EB;border:1px solid rgba(92,130,166,0.4)}
+
+.chart-wrap{background:rgba(12,22,16,0.88);border:1px solid rgba(127,184,122,0.15);border-radius:6px;padding:28px 20px;margin:24px 0;position:relative;backdrop-filter:blur(24px)}
+.chart-title{font-family:'Noto Sans SC',sans-serif;font-size:0.72rem;color:var(--pb);letter-spacing:0.2em;margin-bottom:16px;text-align:center}
+.chart-inner{position:relative;width:100%;height:320px}
+
+.map-module{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;background:rgba(10,18,12,0.88);border:1px solid rgba(127,184,122,0.2);border-radius:6px;padding:36px 40px;margin:20px 0;backdrop-filter:blur(20px)}
+.map-text h3{color:var(--pb);font-size:1.04rem;margin-bottom:16px;letter-spacing:0.09em;display:flex;align-items:center;gap:9px}
+.map-text p{font-size:0.9rem;line-height:2.15;color:rgba(200,230,195,0.85);font-weight:300;margin-bottom:20px}
+.city-tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.city-tag{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:6px;font-size:0.85rem;font-family:'Noto Sans SC',sans-serif;letter-spacing:0.05em;line-height:1.8}
+.city-tag.wood-tag{background:rgba(109,181,106,0.05);border:1px solid rgba(109,181,106,0.3);color:#D8EED5}
+.city-tag.fire-tag{background:rgba(217,92,67,0.05);border:1px solid rgba(217,92,67,0.3);color:#F0E1E1}
+.city-tag.metal-tag{background:rgba(127,184,122,0.04);border:1px solid rgba(127,184,122,0.2);color:#C8D8C5}
+
+.major-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.major-card{border:1px solid rgba(127,184,122,0.15);border-radius:6px;padding:22px 20px;background:rgba(12,22,16,0.88);position:relative;overflow:hidden}
+.major-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.major-card.fire-card::before{background:linear-gradient(90deg,var(--fire),transparent)}
+.major-card.wood-card::before{background:linear-gradient(90deg,var(--wood),transparent)}
+.major-card.metal-card::before{background:linear-gradient(90deg,var(--metal),transparent)}
+.major-card.water-card::before{background:linear-gradient(90deg,var(--water),transparent)}
+.major-ti{font-size:0.85rem;color:var(--pb);font-weight:600;margin-bottom:6px;letter-spacing:0.05em;font-family:'Noto Sans SC',sans-serif}
+.major-tag{font-size:0.58rem;color:rgba(200,230,195,0.5);letter-spacing:0.1em;font-family:'Noto Sans SC',sans-serif;margin-bottom:10px;display:block}
+.major-desc{font-size:0.82rem;color:rgba(200,230,195,0.85);line-height:1.9;font-family:'Noto Sans SC',sans-serif;font-weight:300}
+
+.dayun-info-bar{display:flex;align-items:center;gap:20px;background:rgba(127,184,122,0.08);border:1px solid rgba(127,184,122,0.2);border-radius:6px;padding:16px 24px;margin-bottom:28px;font-family:'Noto Sans SC',sans-serif;font-size:0.82rem;color:rgba(200,230,195,0.88);flex-wrap:wrap}
+.dayun-info-bar .di-item{display:flex;align-items:center;gap:6px}
+.dayun-info-bar .di-label{color:rgba(200,230,195,0.5);font-size:0.72rem;letter-spacing:0.1em}
+.dayun-info-bar .di-val{color:var(--pb);font-weight:500;font-size:0.85rem}
+.dayun-info-bar .di-sep{color:rgba(127,184,122,0.3);font-size:0.5rem}
+
+/* 终章 */
+.verdict{text-align:center;padding:120px 20px 80px;border-top:1px solid rgba(127,184,122,0.08)}
+.verdict-kw{font-family:'Ma Shan Zheng',cursive;font-size:clamp(4rem,11vw,7.5rem);color:transparent;background:linear-gradient(145deg,#C8E8C5 0%,#6DB56A 45%,#D95C43 100%);-webkit-background-clip:text;background-clip:text;line-height:1;margin-bottom:36px;animation:vshine 5.5s ease-in-out infinite}
+@keyframes vshine{0%,100%{filter:brightness(0.95)}50%{filter:brightness(1.3)}}
+.verdict-body{font-size:1.02rem;line-height:3;color:rgba(200,230,195,0.88);max-width:660px;margin:0 auto 48px;font-weight:300;letter-spacing:0.04em}
+.verdict-divider{width:36px;height:1px;background:rgba(127,184,122,0.35);margin:0 auto 36px}
+.verdict-seal{display:inline-flex;flex-direction:column;align-items:center;gap:5px;border:1px solid rgba(127,184,122,0.4);padding:14px 36px;background:rgba(127,184,122,0.06);backdrop-filter:blur(16px);border-radius:4px;box-shadow:0 0 24px rgba(110,180,90,0.18)}
+.verdict-seal-main{font-family:'Ma Shan Zheng',cursive;font-size:1.05rem;color:var(--pb);letter-spacing:0.32em}
+.verdict-seal-sub{font-family:'Noto Sans SC',sans-serif;font-size:0.56rem;color:rgba(200,230,195,0.5);letter-spacing:0.28em}
+.footer{text-align:center;padding:36px 0 56px;border-top:1px solid rgba(127,184,122,0.06)}
+.footer-logo{font-family:'Ma Shan Zheng',cursive;font-size:1.35rem;color:var(--pb);opacity:0.4;letter-spacing:0.28em;margin-bottom:9px}
+.footer-txt{font-family:'Noto Sans SC',sans-serif;font-size:0.58rem;color:rgba(200,230,195,0.3);letter-spacing:0.22em;line-height:2.2}
+
+@media(max-width:768px){
+  .container{padding:0 14px 100px}
+  .section{padding:52px 0}
+  .sec-hd{flex-direction:column;gap:10px;margin-bottom:28px}
+  .sec-num{font-size:2.2rem;padding-top:0}
+  .sec-ti{font-size:1.08rem;line-height:1.45}
+  .top-bar{padding:0 14px;height:48px}
+  .top-right{display:none}
+  .hero{padding:68px 0 28px}
+  .birth-bar{flex-direction:column;gap:7px;padding:14px 16px;border-radius:10px;width:100%;margin-bottom:28px;font-size:0.7rem}
+  .birth-bar .dot{display:none}
+  .pillars{display:flex;width:100%;gap:5px;margin-bottom:24px;padding:0}
+  .pillar{flex:1;min-width:0;padding:12px 2px;border-radius:8px}
+  .p-lbl{font-size:0.5rem;letter-spacing:0.12em;margin-bottom:5px}
+  .p-tg,.p-dz{font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.1}
+  .p-hidden{font-size:0.45rem;margin-top:4px;padding-top:4px;line-height:1.3;letter-spacing:0}
+  .p-nayin{font-size:0.42rem;padding:2px 4px;margin-top:5px;letter-spacing:0}
+  .card,.oppo-box,.warn-box,.bone-wrap,.wx-canvas-wrap,.authority-box{padding:20px 14px;margin:14px 0}
+  .card p{font-size:0.88rem;line-height:2.1}
+  .map-module{padding:20px 14px}
+  #wxCanvas{height:260px}
+  .ss-grid,.romance-diagram,.wealth-levels,.wealth-stages,.major-grid{grid-template-columns:1fr}
+  .yun-grid{grid-template-columns:1fr}
+  .wealth-tier{flex-direction:column}
+  .wealth-tier-bar{width:100%;height:5px;background:linear-gradient(90deg,var(--fire) 0%,var(--earth) 50%,var(--wood) 100%)}
+  .wealth-tier-body{padding:20px 14px}
+  .audio-hint{display:none}
+  .bone-wrap{flex-direction:column;gap:14px;text-align:center;padding:22px 16px}
+  .dayun-info-bar{flex-direction:column;align-items:flex-start;gap:8px;padding:14px 16px}
+  .verdict{padding:72px 12px 56px}
+  .verdict-kw{font-size:2.9rem;margin-bottom:24px}
+  .verdict-body{font-size:0.9rem;line-height:2.1}
+  .tg-chart-box{padding:24px 14px}
+  .tg-label-wrap{width:70px;text-align:left}
+  .tg-label{font-size:0.7rem}
+  .tg-pct{width:32px;font-size:0.7rem;text-align:right}
+  .city-tags{grid-template-columns:1fr}
+  
+  .wx-power-grid { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+  .wx-power-card { padding: 18px 8px; }
+  .wx-p-char { font-size: 1.6rem; }
+  .wx-p-bar { width: 75%; }
+}
+@media(max-width:400px){.p-tg,.p-dz{font-size:1.45rem}.p-nayin{display:none}}
+</style></head>
+<body>
+<div id="global-tooltip"></div>
+
+<div id="willowLayer"></div>
+
+<canvas id="cvBg" aria-hidden="true"></canvas>
+<canvas id="cvForest" aria-hidden="true"></canvas>
+<canvas id="paperCanvas" aria-hidden="true"></canvas>
+
+<div class="top-bar">
+  <div class="top-logo">ZenCode · VIP</div>
+  <div class="top-right">命主专属档案 · 八字深度解析 · 典藏融合版</div>
+</div>
+
+<div class="audio-hint" id="audio-hint">
+  <span class="audio-hint-icon">🌿</span>
+  <span>
+    <span class="audio-hint-main">点击解锁沉浸音效</span>
+    <span class="audio-hint-sub">林间春风与虫鸣鸟语 · 甲木意境</span>
+  </span>
+  <button class="audio-hint-close" id="audio-hint-close" title="关闭提示">✕</button>
+</div>
+
+<button class="audio-btn" id="audio-btn" aria-label="播放/暂停背景音效" title="点击播放沉浸音效">♪</button>
+
+<main class="container">
+
+<section class="hero">
+  <div class="hero-tag">ZenCode · 命主专属深度档案 · 典藏融合版</div>
+  <div class="hero-emblem">甲</div>
+  <div class="hero-name-row">甲申年 · 丁卯月 · 甲午日 · 辛未时</div>
+  <div class="hero-sub">木火通明 · 羊刃驾官 · 伤官泄秀</div>
+  <div class="birth-bar">
+    <span class="hl">女命（坤造）</span>
+    <span class="dot">✦</span>
+    <span>2004年03月16日 14:44</span>
+    <span class="dot">✦</span>
+    <span>中国 辽宁沈阳 (123.43°E, 41.80°N)</span>
+    <span class="dot">✦</span>
+    <span>真太阳时 <span class="hl">14:44 (未时)</span></span>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="p-lbl">年柱</div>
+      <div class="p-tg-god">比肩</div>
+      <div class="p-tg c-wood">甲</div>
+      <div class="p-dz c-metal">申</div>
+      <div class="p-dz-god">七杀</div>
+      <div class="p-hidden">戊土 壬水 庚金</div>
+      <div class="p-nayin">泉中水</div>
+    </div>
+    <div class="pillar">
+      <div class="p-lbl">月柱</div>
+      <div class="p-tg-god">伤官</div>
+      <div class="p-tg c-fire">丁</div>
+      <div class="p-dz c-wood">卯</div>
+      <div class="p-dz-god">劫财 · 刃</div>
+      <div class="p-hidden">乙木</div>
+      <div class="p-nayin">炉中火</div>
+    </div>
+    <div class="pillar day-master">
+      <div class="p-lbl" style="color:var(--pb)">日柱</div>
+      <div class="p-tg-god" style="color:var(--wood)">日主</div>
+      <div class="p-tg c-wood">甲</div>
+      <div class="p-dz c-fire">午</div>
+      <div class="p-dz-god">伤官</div>
+      <div class="p-hidden">丁火 己土</div>
+      <div class="p-nayin">沙中金</div>
+    </div>
+    <div class="pillar">
+      <div class="p-lbl">时柱</div>
+      <div class="p-tg-god">正官</div>
+      <div class="p-tg c-metal">辛</div>
+      <div class="p-dz c-earth">未</div>
+      <div class="p-dz-god">正财</div>
+      <div class="p-hidden">乙木 丁火 己土</div>
+      <div class="p-nayin">路旁土</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">壹</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">源流格局与五行核心：扶抑、通关与制衡的三维拆解</div>
+      <div class="sec-en">ORIGIN · PATTERN · FAVORABLE ELEMENTS ANALYSIS</div>
+      <div class="sec-intro">甲木生于仲春卯月，木气正旺，此乃"羊刃当令"的极强命局。破局的核心在于天干之"丁火（伤官）"泄秀与"辛金（正官）"的制衡。旺盛的木火交响，不仅赋予了极高的灵性和才华，更决定了一生不甘平庸的进取底色。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">五行取用深层解析：跳出传统思维的束缚</div>
+    <div class="quote">《穷通宝鉴》：「羊刃当权之局，制中有泄，泄中有制，方成大器；若但制而不泄，刚折；但泄而不制，散漫无归。」</div>
+    <p><strong>1.【扶抑维度】羊刃极旺，不可强压：</strong>甲木得月令卯木羊刃，年干又有甲木帮身，日主极其强旺。身强逢羊刃，最喜火来"泄秀"（木生火，将过剩的精力转化为才华与财富），同时辅以金来"修剪"（金克木，赋予结构与规则）。由于原局丁火伤官与辛金正官同时透干（伤官见官），<strong>土（财星）便成了全盘通关的最优解</strong>，能引导火生土、土生金，化干戈为玉帛。</p>
+    <p><strong>2.【格局维度】木火通明与伤官见官：</strong>丁火坐下卯木，得日支午火相助，火势极旺。这造就了"木火通明"的顶尖配置，代表悟性高、表达力极强。然时干透辛金正官，代表内心的傲气（火）与世俗规则（金）之间常有拉扯。《三命通会》云「伤官见官，为祸百端」，但此局有未土通关，乃化祸为福之奇格。学会在打破陈规与顺应体制间找到平衡，是一生的必修课。</p>
+    <p><strong>3.【病药维度】化解火金之战：</strong>局中伤官（丁火）克正官（辛金）是"病"。而"药"就在于时支的未土（财星）。未土能收敛火气并生扶金星，形成完美的利益闭环。所以<strong>土是治病的良药，火是你释放光芒的利刃</strong>。《子平真诠》所谓「病重药轻，富贵难期；药重病轻，亦损功名；病药得宜，方为贵命」，此造未土恰到好处，是真正的贵格。</p>
+    <p style="margin-top:16px;border-top:1px dashed rgba(127,184,122,0.15);padding-top:16px;color:var(--pb)">
+      <strong>结论：终极喜用神为【火、土、金】。</strong>灵魂是用"火（才华与创意）"去变现为"土（现实与财富）"，并通过"金（地位与权力）"来实现阶层的跃升。
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">天干地支根气总览：底盘气场精析</div>
+    <div class="hl-fire">
+      <strong>· 甲木（日主·参天巨木）：傲骨天成。</strong>甲木为阳木，《滴天髓》云「甲木参天，脱胎要火，春不容金，秋不容土」。生于卯月（羊刃），底盘扎得极深，拥有惊人的抗压能力和极强的主观能动性。甲为东方青龙之气，其性刚直，不易弯折，得令更是一往无前。<br><br>
+      <strong>· 丁火（伤官·文明之火）：全盘的灵魂。</strong>丁火透出月干，《神峰通考》云「丁为星光之火，柔中有刚，绵密而不绝」。这是表达欲、创造力与颠覆精神的化身。有了这把火，甲木才不会变成死木，而能将旺盛的生命力转化为惊艳世人的才情。丁火坐卯，木火同宫，灵感如泉涌，永不枯竭。<br><br>
+      <strong>· 辛金（正官·精雕细琢）：克己的底线。</strong>时干辛金正官，《三命通会》云「辛乃宝鉴之金，清莹圆润，最喜炉火锻炼」。它代表了对社会地位的渴望和对完美的追求。虽然常被伤官挑战，但正是因为它的存在，才华才不会泛滥成灾，而是能精准命中靶心。<br><br>
+      <strong>· 午未相合的深度逻辑：</strong>日支午（伤官）与时支未（正财）相合，化为土气。《果老星宗》有云「午未相合，天地之德」。这意味着个人才智（午）能极其顺畅地转化为晚年的安稳财富（未土）。这是一种极佳的"技术变现、资产沉淀"的本能。<br><br>
+      <strong style="color:var(--pb)">格局综评：</strong>原局最大的亮点是"身旺泄秀，伤官生财"。不仅拥有宏大的独立思考能力，更具备极强的现实收割手段。《子平真诠》将此格列为「格局完美，富贵双全」之列。
+    </div>
+    <div class="authority-box">
+      <div class="authority-box-hd">命理依据精要索引</div>
+      <div class="authority-item"><div class="authority-num">①</div><div class="authority-text">《穷通宝鉴》卯月甲木：「二月甲木，木气正旺，不宜再助。喜丁火泄其英华，庚辛金制其横暴，以土为财，诸物化机，方成大格。」——原局格局立论之本。</div></div>
+      <div class="authority-item"><div class="authority-num">②</div><div class="authority-text">《滴天髓》任注：「木旺得火，方化其顽。」——春木旺盛，得火方能发荣，展示出极高的艺术或专业天分。旺极得泄，为人聪颖，才华超群。</div></div>
+      <div class="authority-item"><div class="authority-num">③</div><div class="authority-text">《三命通会》论通关：「伤官见官，最喜财星通关。财居其中，伤官不克官，官反生财，美格也。」——午未合土（财），化解丁辛之克，且令财富稳稳落地。</div></div>
+      <div class="authority-item"><div class="authority-num">④</div><div class="authority-text">《神峰通考》论羊刃：「羊刃当令，贵乎制服。有制则贵，无制则贱。制者官杀也；若逢伤官泄之，亦清秀聪明，才艺超绝。」——辛金制刃而丁火泄刃，双管齐下，贵格定论。</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">命局能量视觉化演绎：春林初盛与文明之火</div>
+    <p>请想象：<strong>一棵参天古甲木（日主）立于仲春卯月的万木争发之林</strong>，周身是勃勃生机（木旺羊刃）。阳光（丁火·伤官）穿透茂密的枝叶，化作耀眼的光斑（才华输出）落入肥沃的黑土（未土·财星）。园丁手中精致的园艺剪刀（辛金·正官）不破坏这株巨木，而是剪去多余的旁枝，让主干更加笔直向天。这便是你命局的完整物理隐喻。</p>
+    <div class="video-box">
+      <video controls playsinline preload="none" poster="preview.jpg">
+        <source src="vedo.mp4" type="video/mp4">
+        <div class="video-fallback">
+          <span class="video-fallback-icon">🎬</span>
+          <strong style="color:var(--pb)">视频文件加载中</strong><br>
+          请确认 vedo.mp4 与本文件位于同一目录
+        </div>
+      </video>
+    </div>
+    <div style="margin-top:24px;padding-top:20px;border-top:1px dashed rgba(127,184,122,0.15)">
+      <div class="card-ti" style="font-size:0.95rem;margin-bottom:12px;color:var(--pb)">视听对齐：命理逻辑解码</div>
+      <p><strong>▶ 狂野生长的春林（原局出厂设置）：</strong>视频开篇的茂密木阵，是与生俱来的强大生命力（羊刃）。若无火土金的配合，很容易变成一簇互相抢夺资源的杂木林，体现为精力过剩、固执己见。《滴天髓》所言「木盛而火晦，晦中生明，乃发荣滋秀之机也」。</p>
+      <p><strong>▶ 阳光普照与土金培植（火土金用神介入）：</strong>随着丁火（才华/伤官）的照耀和未土（财富/财星）的承载，灵感开始落地。而辛金（规则/官星）如同一把园丁的剪刀，把狂野的才华修剪成了最具商业价值与社会地位的形态。才华不再是情绪的发泄，而是精准变现的工具。</p>
+    </div>
+  </div>
+
+  <div class="wx-sec-title">五行力量分布</div>
+  <div class="wx-power-grid">
+    <div class="wx-power-card">
+      <div class="wx-p-char" style="color:var(--wood)">木</div>
+      <div class="wx-p-god">比劫 / 日主</div>
+      <div class="wx-p-bar"><div class="wx-p-fill" style="width:70%; background:var(--wood); color:var(--wood)"></div></div>
+      <div class="wx-p-desc">极强</div>
+    </div>
+    <div class="wx-power-card">
+      <div class="wx-p-char" style="color:var(--fire)">火</div>
+      <div class="wx-p-god">食伤</div>
+      <div class="wx-p-bar"><div class="wx-p-fill" style="width:60%; background:var(--fire); color:var(--fire)"></div></div>
+      <div class="wx-p-desc">极旺</div>
+    </div>
+    <div class="wx-power-card">
+      <div class="wx-p-char" style="color:var(--earth)">土</div>
+      <div class="wx-p-god">财星</div>
+      <div class="wx-p-bar"><div class="wx-p-fill" style="width:30%; background:var(--earth); color:var(--earth)"></div></div>
+      <div class="wx-p-desc">关键</div>
+    </div>
+    <div class="wx-power-card">
+      <div class="wx-p-char" style="color:var(--metal)">金</div>
+      <div class="wx-p-god">官杀</div>
+      <div class="wx-p-bar"><div class="wx-p-fill" style="width:40%; background:var(--metal); color:var(--metal)"></div></div>
+      <div class="wx-p-desc">偏强</div>
+    </div>
+    <div class="wx-power-card">
+      <div class="wx-p-char" style="color:var(--water)">水</div>
+      <div class="wx-p-god">印星</div>
+      <div class="wx-p-bar"><div class="wx-p-fill" style="width:5%; background:var(--water); color:var(--water)"></div></div>
+      <div class="wx-p-desc">极弱</div>
+    </div>
+  </div>
+
+  <div class="wx-sec-title" style="margin-top: 32px;">五行生克动态矩阵</div>
+  <div class="wx-canvas-wrap">
+    <canvas id="wxCanvas"></canvas>
+    <div class="wx-note">节点光晕与连线流动代表能量生克 · 悬停任一五行以查看深层解析</div>
+  </div>
+
+  <div class="bone-wrap">
+    <div class="bone-num-wrap">
+      <div class="bone-num">5<span class="bone-unit">两</span>6<span class="bone-unit">钱</span></div>
+      <div style="font-family:'Noto Sans SC',sans-serif;font-size:0.65rem;color:rgba(200,230,195,0.5);margin-top:10px;letter-spacing:0.1em">袁天罡称骨论命</div>
+    </div>
+    <div class="bone-body">
+      <p style="margin-bottom:14px;color:var(--pb);font-weight:500;font-size:1.02rem;font-style:italic;letter-spacing:0.06em">「此格推来礼义通，一生福禄用无穷；<br>甜酸苦辣皆尝过，滚滚财源稳且丰。」</p>
+      <p>骨重五两六，属于高层福禄之局，主大器晚成与财富稳健。命书云"滚滚财源稳且丰"，这与八字中"午未合土（伤官生财）"的配置高度共振。袁天罡《称骨歌》注解：「五两六钱者，前半生或有波折磨砺，然根基厚重，中晚年必逢财运大启，积累不停，无有穷尽之时。」虽然早年可能因"伤官见官"的傲气经历过人际与心智的锤炼，但只要跨过认知的成熟期，凭借过硬的核心才华，必定能掌握极其丰厚的财富基本盘。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">贰</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">纳音五行与灵魂底色：多元与生机的共鸣</div>
+      <div class="sec-en">NA YIN · MELODIC ELEMENTS ANALYSIS</div>
+      <div class="sec-intro">纳音揭示了命局深层的气场共振。水火交织，金土相承。这四大元素的聚齐，构成了灵魂深处极度丰富、且充满生机的四重声部。纳音之法，源出《太玄经》，后经汉儒整理入天干地支体系，为命局增添了宇宙振频的维度。</div>
+    </div>
+  </div>
+  <div class="ss-grid">
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--water)">年柱 甲申 ·【泉中水】</div>
+      <div class="ss-rule">《三命通会》：「泉中水者，源出重山，寒泉清冽，不染尘埃，春来奔涌，冬则隐伏。」</div>
+      <div class="ss-desc">年柱代表根基与祖运气场。泉中水清澈透明，代表内心深处有着不随波逐流的纯净底色与清高。即使在复杂的环境中，也能保持一份冷静的审视能力和独立思考的本能。古人认为「泉中水命者，生性聪慧，善藏机锋，大智若愚，逢困境必有源头活水解危」。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--fire)">月柱 丁卯 ·【炉中火】</div>
+      <div class="ss-rule">《三命通会》：「炉中火者，天地为炉，阴阳为炭，腾光辉于宇宙，暖万物以生机，烈而不暴，明而不烛。」</div>
+      <div class="ss-desc">月柱代表社会环境与青年时期的气场。炉中火炽热而持久，象征在社会打拼时，内心总有一团不熄灭的热情。对待热爱的事业与圈子，会倾注极大的心血，感染力极强。《神峰通考》云「炉中火命者，多具匠心，百炼出真金，事业常在历经磨砺后大成」。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--metal)">日柱 甲午 ·【沙中金】</div>
+      <div class="ss-rule">《三命通会》：「沙中金者，刚交交结，藏于沙砾，必假火炼方成大器，非炉冶不能显其真价。」</div>
+      <div class="ss-desc">日柱代表核心真我的气场。沙中金看似不起眼，实则含有真金白银。这代表核心价值需要经过"火"（挑战、历练、才华的输出）的淬炼，才能脱颖而出。《果老星宗》云「沙中金者，得遇良匠，光华毕露，价逾万金；不遇良匠，没于泥沙，湮没无闻」。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--earth)">时柱 辛未 ·【路旁土】</div>
+      <div class="ss-rule">《三命通会》：「路旁土者，大地连途，平田万顷，无所不载，无物不容，厚德如坤，承受无疆。」</div>
+      <div class="ss-desc">时柱代表晚年与最终归宿的气场。路旁土沉稳厚重，意味着经历了青中年的激情与淬炼后，最终的人生画风将归于极度的务实与包容，财富沉淀，成为他人可依靠的坚实后盾。此乃「晚景安康、福泽绵延」之象。</div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:24px;border-color:rgba(127,184,122,0.3);background:rgba(127,184,122,0.04)">
+    <div class="card-ti" style="color:var(--pb)">纳音四重声部：生生不息的全维矩阵</div>
+    <p>四柱纳音集齐了<strong>水、火、金、土</strong>，唯独缺木（但日主本身就是极旺的甲木，无需纳音补充）。这种天然的互补，使得灵魂结构极度稳定又富有张力。<strong>炉中火（月）</strong>与<strong>沙中金（日）</strong>的组合，预示一生就是一场"自我提炼"的硬核旅程——用内心的火焰，炼出真金般的实力。而<strong>泉中水（年）</strong>与<strong>路旁土（时）</strong>则一头一尾，为你提供了最初的清醒与最终的安稳承载。《渊海子平》论纳音相生「月逢炉火以锻金（日），晚遇路旁之土以藏金，此金历炼而终归安定，大富大贵之象」。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">叁</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">十神潜意识与阴阳格局：全维度性格量化</div>
+      <div class="sec-en">TEN GODS & YIN-YANG DYNAMICS</div>
+      <div class="sec-intro">骨子里藏着打破规则的骄傲，外表却又渴望被主流高层认可。通过阴阳十神的精准分离，量化潜意识中的性格矛盾与突围动力。</div>
+    </div>
+  </div>
+
+  <div class="tg-chart-box">
+    <div class="card-ti" style="margin-bottom:24px;color:var(--pb)">十神核心驱动力分布矩阵（阴阳全维）</div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--fire)">伤官(阴火)</div><div class="tg-sub">颠覆/才华/傲骨</div></div>
+      <div class="tg-track"><div class="tg-fill fire" style="width:32%"></div></div>
+      <div class="tg-pct">32%</div>
+    </div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--wood)">劫财(阴木)</div><div class="tg-sub">竞争/倔强/刃气</div></div>
+      <div class="tg-track"><div class="tg-fill wood" style="width:22%"></div></div>
+      <div class="tg-pct">22%</div>
+    </div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--wood)">比肩(阳木)</div><div class="tg-sub">自我/独立/主见</div></div>
+      <div class="tg-track"><div class="tg-fill wood" style="width:16%"></div></div>
+      <div class="tg-pct">16%</div>
+    </div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--earth)">正财(阴土)</div><div class="tg-sub">务实/掌控/积累</div></div>
+      <div class="tg-track"><div class="tg-fill earth" style="width:10%"></div></div>
+      <div class="tg-pct">10%</div>
+    </div>
+
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--metal)">正官(阴金)</div><div class="tg-sub">地位/结构/原则</div></div>
+      <div class="tg-track"><div class="tg-fill metal" style="width:9%"></div></div>
+      <div class="tg-pct">9%</div>
+    </div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--metal)">七杀(阳金)</div><div class="tg-sub">风控/魄力/突破</div></div>
+      <div class="tg-track"><div class="tg-fill metal" style="width:6%"></div></div>
+      <div class="tg-pct">6%</div>
+    </div>
+    
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--earth)">偏财(阳土)</div><div class="tg-sub">投资/慷慨/格局</div></div>
+      <div class="tg-track"><div class="tg-fill earth" style="width:3%"></div></div>
+      <div class="tg-pct">3%</div>
+    </div>
+
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--water)">偏印(阳水)</div><div class="tg-sub">直觉/玄学/多疑</div></div>
+      <div class="tg-track"><div class="tg-fill water" style="width:2%"></div></div>
+      <div class="tg-pct">2%</div>
+    </div>
+
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--water);opacity:0.4">正印(缺)</div><div class="tg-sub">传统/庇护/轻信</div></div>
+      <div class="tg-track"><div class="tg-fill water" style="width:0%"></div></div>
+      <div class="tg-pct" style="color:rgba(200,230,195,0.4)">0%</div>
+    </div>
+
+    <div class="tg-row">
+      <div class="tg-label-wrap"><div class="tg-label" style="color:var(--fire);opacity:0.4">食神(缺)</div><div class="tg-sub">温和/宽厚/享受</div></div>
+      <div class="tg-track"><div class="tg-fill fire" style="width:0%"></div></div>
+      <div class="tg-pct" style="color:rgba(200,230,195,0.4)">0%</div>
+    </div>
+
+    <div style="margin-top:20px;padding-top:20px;border-top:1px dashed rgba(127,184,122,0.15)">
+      <strong style="color:var(--pb);font-size:0.95rem;display:block;margin-bottom:12px">十神极化与“缺星”深度剖析</strong>
+      <p style="font-size:0.86rem;line-height:2;color:rgba(200,230,195,0.85);font-weight:300;margin-bottom:8px"><strong>1. 伤官(32%) 的绝对主导与食神(0%)：</strong>原局毫无食神的温吞，全盘皆是丁火伤官的锐利。《子平真诠》曰「伤官者，乃秀气之所聚」。对平庸和低效零容忍，思想极其活跃，带有颠覆教条的“精神洁癖”。</p>
+      <p style="font-size:0.86rem;line-height:2;color:rgba(200,230,195,0.85);font-weight:300;margin-bottom:8px"><strong>2. 印星结构（正印0% / 偏印2%）：</strong>正印代表体制内的庇护和传统的顺从。<strong>全盘无正印</strong>，意味着你注定不是靠循规蹈矩和长辈铺路起家的人；唯一的偏印深藏在年支申金之中，赋予了你极强的第六感和跨界领悟力。别人靠死记硬背，你靠直觉与洞察。</p>
+      <p style="font-size:0.86rem;line-height:2;color:rgba(200,230,195,0.85);font-weight:300;margin-bottom:8px"><strong>3. 劫刃(38%) 的铁血内核：</strong>阴木劫财（22%）叠加阳木比肩（16%），看似柔和，实则雷打不动。只要是认定的目标，撞破南墙也不回头，赋予了极强的抗压能力和极高强度的执行力。</p>
+      <p style="font-size:0.86rem;line-height:2;color:rgba(200,230,195,0.85);font-weight:300;margin-bottom:0"><strong>4. 伤官见官（阴火 vs 阴金）的终极拉扯：</strong>这是命局最大的底层矛盾——既讨厌死板的规则，又极度渴望在规则体系内获取高位。幸好有正偏财(13%)在中间作为转化器，将孤高的傲气变为可变现的资产，确立了“伤官生财，财生官”的成功路径。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">伤官配刃（木火通明）：极致的创意与突破力</div>
+    <div class="quote">《三命通会》：「木火通明，文章盖世；炉火铸器，工艺超绝。甲木日主得丁火伤官，五行相生，才华自然流露，非人力所能强求。」</div>
+    <p>伤官与羊刃的组合，意味着不仅敢想（火），而且极度敢做（木）。这种配置在艺术、设计、前沿科技或需要颠覆性创新的领域，拥有近乎降维打击的天赋。《神峰通考》进一步阐明「伤官带刃，其人技艺高超，声名远播，然性格峭直，言辞犀利，易伤人情」。修练高情商是进阶的必修课——剑锋不磨钝，只学鞘中藏。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">肆</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">学业与认知：跳出框架的独立思想者</div>
+      <div class="sec-en">ACADEMIC JOURNEY & KNOWLEDGE ACQUISITION</div>
+      <div class="sec-intro">原局印星（代表传统死记硬背）隐藏极深，伤官大旺。这意味着传统的填鸭式教育绝不是舒适区，学习模式必须是启发式与破构式的。古人论命有云「印轻伤官旺，聪慧自天成，然学非死记，悟方为真知」。</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">学业特质分析：举一反三的领悟力</div>
+    <p>八字中"火"代表表达与输出能力。木火通明的人，天生理解力惊人，极度擅长将复杂的知识解构后，用自己的逻辑重新拼装。不喜欢被强迫接受结论，而是喜欢推导过程。理科思维与文科的创造力同时存在，尤其擅长高难度的逻辑推演或极具美感的创意表达。《滴天髓》任铁樵注解「日主旺而伤官发越，非死书之人，乃通变之才也，其学习之道，在乎活用而非死记」。</p>
+    <p>原局申金藏壬水，为偏印之根，虽不透干，但在深层潜意识中仍有「喜欢系统性知识框架」的倾向。这解释了为何很多伤官旺命的人，既有强烈的创意破坏欲，同时又对某个专业领域有着极度深入的钻研热情——打破是为了建立更好的秩序。</p>
+    <div class="authority-box">
+      <div class="authority-box-hd">命理依据精要索引</div>
+      <div class="authority-item"><div class="authority-num">①</div><div class="authority-text">《滴天髓》：「强木得火，方化其顽。」——旺木得火泄秀，主为人聪颖绝伦，学东西极快，触类旁通。任铁樵注：「非徒聪明，乃有真学，出口成章，下笔惊人。」</div></div>
+      <div class="authority-item"><div class="authority-num">②</div><div class="authority-text">《子平真诠》：「伤官生财，聪明多能，不但会学，更懂得如何把学到的知识转化为实际价值。」——知行合一的学习天赋。</div></div>
+      <div class="authority-item"><div class="authority-num">③</div><div class="authority-text">《渊海子平》：「伤官者，胸怀锦绣，才华横溢，然需得财发越，方能济世。」——才华必须与现实落地结合，才是完整的学习闭环。</div></div>
+    </div>
+  </div>
+
+  <div class="oppo-box" style="border-color:rgba(109,181,106,0.5)">
+    <h3>🌿 高维学习法：输出倒逼输入的核聚变</h3>
+    <ul class="strat-list">
+      <li><strong>费曼技巧（伤官特长）：</strong>不要默默啃书。把学到的东西讲给别人听，或者写成文章发表。只要开始"输出（火）"，大脑转速就会直接翻倍。《三命通会》有云「伤官得地，口若悬河，笔底生花」，这正是你天然的学习加速器。</li>
+      <li><strong>实战项目牵引（合财造物）：</strong>必须看到知识"有何用武之地"。给自己设定一个能落地的项目目标（土），为了完成这个目标而去反向补充知识，效率最高。这与"伤官生财"的本质逻辑完全吻合。</li>
+      <li><strong>跨界融合（木火同辉）：</strong>甲木之性，喜广博而不喜单一。学习时主动跨界，把两个不同领域的知识嫁接融合，往往能产生1+1>10的创新成果。这正是木火通明命格的独特优势。</li>
+      <li><strong>警惕钻牛角尖（刃气发作）：</strong>遇到瓶颈时，容易因为争强好胜而死磕一个细节。学会暂时放空，转换赛道，灵感自然会涌现。</li>
+    </ul>
+  </div>
+
+  <div class="wealth-tier" style="margin-top:20px">
+    <div class="wealth-tier-bar" style="background:linear-gradient(180deg,var(--water) 0%,var(--wood) 100%)"></div>
+    <div class="wealth-tier-body" style="padding:24px 30px">
+      <div class="card-ti" style="margin-bottom:12px;color:var(--wood)">近期认知跃迁与考运节点</div>
+      <ul class="strat-list">
+        <li><strong>2024 甲辰年（比肩见财）：</strong>环境变动较大，心思容易被外部事物分散，但辰土暗藏水木，利于底层知识的盘点与整合。辰为水库，有蓄力之意，适合沉下心来系统整理已有的知识结构。</li>
+        <li><strong>2025 乙巳年（木火通明）：</strong><strong>超级爆发年！</strong>伤官生财，食神旺相。巳火引动原局午火，火势大旺，才思如涌泉。极度利于考试、发表作品、获取高级资质认证，亦是个人品牌崛起的黄金窗口。</li>
+        <li><strong>2026 丙午年（伤官极旺）：</strong>才华彻底展现的一年，容易在某个细分领域一鸣惊人。丙火透干，甲木生火更旺，「木火通明，文章盖世」的古训在此年得到最直接的体现。但需防范过于骄傲而得罪上级（伤官见官加剧）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">伍</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">忌神与冲害预警：防范系统崩溃的底层红线</div>
+      <div class="sec-en">TABOO ELEMENTS & CLASH WARNINGS</div>
+      <div class="sec-intro">不懂避坑，所有的努力都会跑出致命错误。《滴天髓》有言「识得用神，便知趋避；明乎忌神，自能防患于未然」。必须深刻理解命局中暗藏的系统级雷区。</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <h3>⚠️ 忌神破局：水盛灭火，木旺折金</h3>
+    <div class="quote" style="border-left-color:var(--water);background:rgba(92,130,166,0.05)">《渊海子平》：「木旺逢水，其根必腐；火弱逢水，其光必灭。水多木漂，虽强而无依，徒自浮沉，终难立命。」</div>
+    <p style="font-size:0.9rem;line-height:2;color:rgba(200,230,195,0.88);margin-bottom:16px;font-weight:300">原局最大的威胁是重水与过旺之木。特别是走<strong>亥、子（水）与寅、卯（木）</strong>流年时，伤官之火（才华发动机）被扑灭，整个格局的运转核心失效。</p>
+    <ul class="strat-list">
+      <li><strong>引发后果：</strong>水旺（印星忌神）会直接扑灭丁火（伤官才华），导致思绪严重堵塞、抑郁、以及决策失误；木旺则助长羊刃的暴躁，引发极度固执与人际关系破裂。《神峰通考》云「旺极之木，逢水更旺，不见金制，必伤人伤财」。</li>
+      <li><strong>防御策略：</strong>遇水旺之年，切忌做出重大投资或激进的职业变动。宜低调进修，避免陷入情绪内耗。多接触阳光与社交（补火）来化解阴寒之气。南方温热地区短居，亦是天然的风水急救法。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-ti">地支冲害与岁运核爆时间点预警</div>
+    <p style="margin-bottom:12px">原局地支带有隐患，当流年触发时，极易引发动荡：</p>
+    <div style="background:rgba(6,12,8,0.5);border:1px solid rgba(109,181,106,0.2);padding:16px;border-radius:6px;margin-bottom:12px">
+      <strong style="color:var(--wood);font-size:0.95rem;display:block;margin-bottom:8px">1. 卯午相破（月日相破，情绪撕裂）</strong>
+      <p style="font-size:0.85rem;color:rgba(200,230,195,0.85);margin-bottom:8px;line-height:1.8">月支卯木（羊刃）与日支午火（伤官）相破。《三命通会》论相破「六破者，不和也，主事情反复，关系暗耗」。这代表原生家庭/早期环境与内心真我常常产生拉扯，或者在感情中容易因为情绪急躁而互相伤害。<br><strong>⚠️ 防范机制：</strong>在亲密关系中必须设立情绪缓冲带，切忌在愤怒时做任何决定。</p>
+    </div>
+    <div style="background:rgba(6,12,8,0.5);border:1px solid rgba(194,200,209,0.2);padding:16px;border-radius:6px;margin-bottom:12px">
+      <strong style="color:var(--metal);font-size:0.95rem;display:block;margin-bottom:8px">2. 卯申暗合（年月交战，暗中博弈）</strong>
+      <p style="font-size:0.85rem;color:rgba(200,230,195,0.85);margin-bottom:8px;line-height:1.8">七杀（申）与羊刃（卯）暗合，有暗中驾驭权力的手段，但也防范背后的小人牵绊。《神峰通考》论暗合「表面和顺，暗中博弈，宜明察秋毫，防人背后算计」。<br><strong>⚠️ 近期高危流年：2029 己酉年。</strong>冲动月令羊刃（卯酉冲），事业格局大动荡，防范合作破裂或意外创伤。</p>
+    </div>
+    <div style="background:rgba(6,12,8,0.5);border:1px solid rgba(217,92,67,0.2);padding:16px;border-radius:6px">
+      <strong style="color:var(--fire);font-size:0.95rem;display:block;margin-bottom:8px">3. 申子辰半合水局（大运特殊预警）</strong>
+      <p style="font-size:0.85rem;color:rgba(200,230,195,0.85);line-height:1.8">年支申金为水之长生，若大运流年逢子或辰，有引动申子辰三合水局之势。在甲子、癸亥大运中（2027-2046），须格外警惕子年（2032、2044年），防范三合水局暗成，直接冲压火系用神。<br><strong>⚠️ 对策：</strong>此期间宜主动南迁（补火），增加社交与公众曝光（火气活动），以行为化解五行之偏。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">陆</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">财富深度阐释：伤官生财与资产落地</div>
+      <div class="sec-en">WEALTH DEEP DIVE · PARTNERSHIP · STRATEGY</div>
+      <div class="sec-intro">木火通明主脑力，伤官生财主变现。财富绝不是靠体力或死板规矩赚来的，而是高度依赖"个人品牌、创意输出与技术壁垒"。《子平真诠》曰「伤官生财者，其人聪明多艺，以才艺致富，非寻常蹊径所能比也」。</div>
+    </div>
+  </div>
+
+  <div class="wealth-tier">
+    <div class="wealth-tier-bar" style="background:linear-gradient(180deg,var(--fire) 0%,var(--earth) 50%,var(--wood) 100%)"></div>
+    <div class="wealth-tier-body">
+      <p>财富底色的核心：<strong>"伤官生财，午未合土"</strong>。</p>
+      <p><strong>财富转化逻辑：</strong><br>命局中丁火、午火（伤官才华）极旺，这意味着拥有极强的制造流量、输出观点的能力。而日时"午未合"，极其完美地将这些"虚的才华（火）"聚合成"实的资产（土）"。《子平真诠》论此格「伤官生财，必主聪明富贵，以其才能出众，财亦随之」。</p>
+      <p><strong>合伙风控与团队（羊刃伏击）：</strong><br>由于月令是强旺的卯木劫财（羊刃），合伙运并不平顺。《神峰通考》论劫财「主合伙被分，财来财去，防同类分财」。极度忌讳与缺乏核心技能、只懂画大饼的人均分股权。<strong>最宜</strong>采用"以你为绝对核心的技术发包/创意主导"模式，必须牢牢掌握最上游的核心技术或IP。</p>
+      <p><strong>投资红线：</strong><br>正财透出且有根，财富主基调是"滚雪球"而非"一夜暴富"。《渊海子平》云「财有根者，日积月累，源源不绝；财无根者，来去如风，难以把握」。切忌在水旺之年参与高杠杆的投机盲从。将资金投入能够自我增值的能力圈是最高回报率的投资。</p>
+    </div>
+  </div>
+
+  <div class="wealth-levels">
+    <div class="wl-item">
+      <div class="wl-phase">火系源头 · 伤官才智（丁/午）</div>
+      <div class="wl-val" style="color:var(--fire)">智力资本与流量溢价</div>
+      <div class="wl-desc">财富的第一推动力。凭借极高的灵商、独特的创意或不可替代的技术服务获取高额的单点回报，脱离传统时长计价模式。《子平真诠》谓之「聪明特达，以才具求财，财亦随之」。</div>
+    </div>
+    <div class="wl-item">
+      <div class="wl-phase">土系终点 · 正财（未土）</div>
+      <div class="wl-val" style="color:var(--earth)">资产沉淀与底盘稳固</div>
+      <div class="wl-desc">午未合土，才华落地。赚到的钱能够被有效留存，极具稳健理财与置产的天赋，中晚年绝对不缺丰厚的物质保障。《渊海子平》论库财「财入库则安，遇冲则发，积年累月，自成大业」。</div>
+    </div>
+  </div>
+
+  <div class="card-ti" style="margin-top:32px;margin-bottom:8px;color:var(--pb)"><span style="font-size:0.38rem;color:var(--wood);margin-right:9px">◆</span>财富三阶段成长路径</div>
+  <div class="wealth-stages">
+    <div class="ws-item s1">
+      <div class="ws-stage">第一阶段 · 乙丑大运（2017-2026）</div>
+      <div class="ws-name">技能与认知的破壁期</div>
+      <div class="ws-desc">劫财透出见财。这一阶段重在试错与技能的原始积累。财富有进有出，核心任务是找到能让"火"燃烧的终生赛道，切忌急功近利。丑土为财库，虽湿土晦火，但亦有蓄积之意。</div>
+    </div>
+    <div class="ws-item s2">
+      <div class="ws-stage">第二阶段 · 甲子/癸亥大运（2027-2046）</div>
+      <div class="ws-name">逆风淬炼与系统构筑</div>
+      <div class="ws-desc">北方水运忌神当道。财运虽非爆发，但必须从"单兵突进"转为"体系化生存"。《神峰通考》论此「逆境中稳守根基，方为上策」。靠团队和平台的力量穿越周期。</div>
+    </div>
+    <div class="ws-item s3">
+      <div class="ws-stage">第三阶段 · 壬戌/辛酉等大运（2047后）</div>
+      <div class="ws-name">晚景厚积与地位封顶</div>
+      <div class="ws-desc">走向西方金运制刃，且戌土财库大开。《渊海子平》云「财库开，则积年蓄藏之财一朝尽出，富贵双全」。年轻时积累的技术与个人品牌将带来连绵不断的复利，资产版图全面成型。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">柒</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">事业路线深度定局：特立独行的智力刀客</div>
+      <div class="sec-en">CAREER STRATEGY & PROFESSIONAL POSITIONING</div>
+      <div class="sec-intro">不要去走别人铺好的红地毯，命局决定了，要用手里的火把与利刃，去劈开一条属于自己的丛林秘境。《子平真诠》曰「伤官格，最忌平庸之职，宜于技艺、文章、创新之事，方能一展所长」。</div>
+    </div>
+  </div>
+
+  <div class="oppo-box">
+    <h3>⚔️ 先天核心天赋：伤官泄秀与羊刃架势</h3>
+    <div class="quote" style="margin-top:0">《子平真诠》：「伤官为秀气之所聚，日主旺，极喜伤官泄之，其人才情横溢，风流俊逸，技艺出众，名震一方。」</div>
+    <p style="margin-top:14px;font-size:0.86rem;line-height:2.1;color:rgba(200,230,195,0.85);font-weight:300">
+      伤官代表发散性思维、审美、口才、策划与极致的专业技能。羊刃代表果断、不服输和执行力。天生适合<strong>"高智力密度+强个人IP"</strong>的工作。无论是作为高级咨询顾问、独立设计师、内容创造者，还是前沿技术专家，都必须站在一个"能自由输出观点与成果"的位置上。《神峰通考》对这类命格的精准画像是「其人器宇不凡，拒人于千里之外，然一旦得其赏识，则倾囊相授，引为知己」。
+    </p>
+  </div>
+
+  <div class="card" style="border-color:rgba(217,92,67,0.3)">
+    <div class="card-ti" style="color:var(--fire)">🔥 职场死穴与最优解：破解"伤官见官"</div>
+    <p style="margin-bottom:12px"><strong>职场死穴（绝对避坑）：</strong>高度官僚化、论资排辈、层层审批的体制内底层或传统大企业。"伤官"会让你对低效的领导翻白眼，导致严重的职场内耗（伤官见官的典型负面）。《三命通会》直言「伤官见官祸百端，若无财星化解，仕途多蹇」。</p>
+    <p style="margin-bottom:12px;color:var(--pb)"><strong>最优发展路径：独立事业体/扁平化技术高管</strong></p>
+    <p>去那些"只拿结果说话、对资历零容忍"的狼性平台，或者直接依托个人专业技能成为自由执业者/独立工作室创始人。让别人因为你的"不可替代性（火）"而容忍你的"傲气"，最终用赚来的实力自己确立"地位（金）"。《神峰通考》又云「伤官配财，其人能以才艺自营，不假他力，自成一家之业，久则财丰名显」。</p>
+  </div>
+
+  <div class="major-grid">
+    <div class="major-card fire-card">
+      <span class="major-tag">S级契合</span>
+      <div class="major-ti">创意/传媒/设计/AI内容</div>
+      <div class="major-desc">木火通明的极致发挥。广告策划、UI/UX设计、自媒体大V、文创艺术、AI内容创作。靠绝佳的品味与脑洞变现。《三命通会》「木火通明，主文章盖世，声名远播」。</div>
+    </div>
+    <div class="major-card metal-card">
+      <span class="major-tag">A级契合</span>
+      <div class="major-ti">法律/咨询/高端金融分析</div>
+      <div class="major-desc">辛金正官与七杀的结构性加持。用极度锋利的言辞（伤官）和逻辑（金）去拆解复杂问题，提供权威方案。羊刃赋予的决断力，在此类高压谈判场景中是绝对优势。</div>
+    </div>
+    <div class="major-card wood-card">
+      <span class="major-tag">A级契合</span>
+      <div class="major-ti">教育/培训/前沿科研/高校</div>
+      <div class="major-desc">木主育人，火主照耀。将高维认知降维输出，带团队或做高级讲师，极容易获得巨大的社会声望。伤官天然擅长化繁为简，把难懂的概念讲得通俗易懂。</div>
+    </div>
+    <div class="major-card water-card">
+      <span class="major-tag">严重避让</span>
+      <div class="major-ti">死板行政/重复性机械劳动</div>
+      <div class="major-desc">水会扑灭创造力之火，高度刻板的流水线工作会迅速耗干生命力，引发抑郁与情绪崩溃。《神峰通考》「伤官处卑微之职，其心必不甘，久则郁郁寡欢，疾病横生」。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">捌</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">情缘与婚姻：高标准的情感审视者</div>
+      <div class="sec-en">ROMANCE · MARRIAGE · EMOTIONAL PROJECTION</div>
+      <div class="sec-intro">日坐午火伤官，夫妻宫占据着极其挑剔与敏锐的灵魂守护者。在感情中，决不妥协于世俗的凑合，只有真正的智性与灵魂共振能让你折服。《子平真诠》论女命「日坐伤官，夫妻宫不静，内心对配偶要求极高，遇凡庸者必生厌倦」。</div>
+    </div>
+  </div>
+
+  <div class="romance-diagram">
+    <div class="romance-box">
+      <div class="romance-box-ti">夫妻宫解析：午火伤官的极致慕强</div>
+      <p>日坐伤官的女命，对待另一半自带一台"高清显微镜"。普通的世俗成就很难打动你，更看重对方的才华、品味以及能否在精神维度上引领你。讨厌被传统男权思维说教，需要的是一个懂你的独特、能包容你的小脾气、同时在他自己的领域极其耀眼的"同类"。《渊海子平》论此格「其人虽骄，得遇英豪，亦能心折，两情相悦，美满白头」。</p>
+    </div>
+    <div class="romance-box" style="border-color:rgba(127,184,122,0.4);background:rgba(127,184,122,0.04)">
+      <div class="romance-box-ti" style="color:var(--pb)">"伤官见官"的感情考验与解法</div>
+      <p>命局丁火（伤官）与辛金（夫星/正官）同透，代表有时会对伴侣的要求过于苛刻，容易看到对方的缺点而心生不满（伤官克官）。《神峰通考》曰「伤官见官，或夫妻不谐，或婚期迟暮，然有财通关，则夫妻反目成恩人，反有情义」。<br>
+      <strong>终极解法：</strong>找一个年龄比你大较多（思想更成熟包容）、或从事完全不同跨界领域的人。保持距离产生美，各自在事业上发光，把要求完美的眼光用在工作上，把宽容留给家庭。</p>
+    </div>
+  </div>
+
+  <div class="romance-timeline" style="margin-bottom:48px">
+    <div class="rt-title">正缘与婚姻时间线轨迹</div>
+    <div class="rt-items">
+      <div class="rt-item">
+        <div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div>
+        <div class="rt-content">
+          <div class="rt-year">2026年 · 丙午年 <span class="rt-tag hot">桃花爆棚</span></div>
+          <div class="rt-gz">食伤极旺 · 红鸾引动</div>
+          <div class="rt-desc">午火并临夫妻宫，桃花极度旺盛。极易遇到让你瞬间上头、才华横溢的对象。《渊海子平》论「伤官旺年，桃花自招」。但火气过旺，需防闪恋闪分，保持一丝理智。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div>
+        <div class="rt-content">
+          <div class="rt-year">2028-2029年 · 戊申/己酉年 <span class="rt-tag warm">官杀降临</span></div>
+          <div class="rt-gz">夫星显现 · 冲动刃地</div>
+          <div class="rt-desc">申酉金（夫星）流年，极利于落实长期稳定关系的窗口期。尤其是2029年酉金冲入命局，《神峰通考》论冲动之年「虽有动荡，然真情始现，易定终身之约」，可能带来深刻的情感羁绊，极大概率定局成婚。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-line"><div class="rt-dot low"></div><div class="rt-connector"></div></div>
+        <div class="rt-content">
+          <div class="rt-year">2032年 · 壬子年 <span class="rt-tag">子午交冲</span></div>
+          <div class="rt-gz">印星克伤 · 夫妻宫冲</div>
+          <div class="rt-desc">冲动夫妻宫（子午冲）。婚后需高度警惕此年，容易因理念不合或外界压力导致感情动荡。《三命通会》论「冲宫之年，夫妻易有口角，宜多沟通，莫生嫌隙」。聚少离多或共同外出旅行是最佳的化解方式。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">玖</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">神煞解读：命盘中的底层烙印</div>
+      <div class="sec-en">SHEN SHA · CELESTIAL STARS ANALYSIS</div>
+      <div class="sec-intro">神煞是对原局能量的精细标注，帮助识别命主的先天优势与特质。《三命通会》论神煞「神煞者，阴阳之精气，天地之化机，非空洞之说，乃有实证可考」。羊刃的刚毅与贵人的庇护，交织出不平凡的生命纹理。</div>
+    </div>
+  </div>
+  <div class="ss-grid">
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--wood)">羊刃（卯）· 绝境中的爆发力</div>
+      <div class="ss-rule">成因：「甲逢卯为羊刃」。月支落卯木，力量最强。《神峰通考》：「羊刃居月令，其人性格刚烈，意志如铁，不折不屈。」</div>
+      <div class="ss-desc">落在月令（极强），是全局最强烈的神煞信号。赋予了极度刚毅、百折不挠的韧性。平时看起来客客气气，但一旦触及底线或进入竞争状态，就能爆发出令所有人胆寒的战斗力。《三命通会》论「羊刃入月，其志高远，不甘于人下」。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--earth)">天乙贵人（未）· 绝处逢生</div>
+      <div class="ss-rule">成因：「甲戊庚牛羊」。日主甲木，逢时支未土为天乙贵人。《渊海子平》：「天乙贵人者，诸凶神见之即退，诸吉神见之愈吉，乃命中最大之护法神。」</div>
+      <div class="ss-desc">最强吉星入命，且落在时柱（代表晚年与事业结果）。这意味着一生中凡遇重大危机，必定有贵人暗中相助，化险为夷。《神峰通考》云「天乙居时柱，晚年逢贵，福气愈老愈深，必有贵显之人扶持左右」。越老越吃香。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--fire)">桃花/咸池（卯/午）· 魅力的引力场</div>
+      <div class="ss-rule">成因：「寅午戌见卯为桃花」。年月双桃花叠加伤官。《三命通会》：「桃花者，主人姿容秀丽，性情多情，社交广阔，人缘极佳。」</div>
+      <div class="ss-desc">年月双桃花叠加伤官。你的魅力是带有极强感染力与攻击性的。在人群中很难被忽视，不仅异性缘佳，更能在事业上凭借极佳的人气和人缘拉动业务爆发。《神峰通考》谓「双桃花者，风情万种，然须自持，以免感情纷扰」。</div>
+    </div>
+    <div class="ss-item">
+      <div class="ss-name" style="color:var(--metal)">太极贵人（申）· 跨维度的觉察</div>
+      <div class="ss-rule">成因：「甲乙生人逢申为太极贵人」。年支申金带太极，主出入高贵之门，多与达官贵人结缘。</div>
+      <div class="ss-desc">年支申金带太极贵人。对玄学、哲学、心理学或生命底层逻辑有着先天的洞察力。在做重大决策时，往往能跳出世俗局限，凭借极强的第六感趋吉避凶。《渊海子平》论「太极贵人，其人有超乎常人之智慧，遇困境能以奇法脱身」。</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">拾</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">太岁体系解析：命运周期的震荡与校准</div>
+      <div class="sec-en">TAI SUI · JUPITER CYCLE ANALYSIS</div>
+      <div class="sec-intro">掌握木星（太岁）运行周期对命局的干预规律，便能提前预判并化解命运的震荡。《三命通会》专篇论太岁「太岁者，年之主宰，如天子令，触之者死，犯之者败，冲之者重伤，刑之者有灾」。</div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(127,184,122,0.3)">
+    <div class="card-ti">犯太岁成因深度拆解</div>
+    <p><strong>1. 冲太岁（鸡年·酉）：</strong>酉年（如2029、2041年）与月令相冲（卯酉冲），这是冲动了羊刃！《三命通会》论「羊刃逢冲，必有血光之灾，轻则破财受伤，重则有性命之虞」。动荡最为剧烈，极易发生职业轨道的强行转换、家庭重大变故或意外磕碰创伤。<strong>最高危警报点，必须低调避险。</strong>可提前捐血、洗牙以应血光之灾。</p>
+    <p><strong>2. 本命年 / 刑太岁（猴年·申 / 猪年·亥 / 鼠年·子）：</strong>猴年太岁填实；子年冲日支午火（夫妻宫冲）。特别是鼠年（如2032年），内心极度煎熬，水火交战，需重点防范情绪崩溃与感情危机。《神峰通考》论「太岁临本支，如自坐太岁，诸事不宜轻动」。</p>
+    <p><strong>3. 破太岁 / 害太岁（马年·午 / 龙年·辰）：</strong>午年引动卯午破，辰年引动卯辰害（辰属水土，湿木发霉之象）。《渊海子平》论相害「六害者，无情也，主事情暗耗，小人陷害，须防小人背后下绊」。多表现为隐晦的人际关系暗战、合作层面的利益扯皮，需在文书契约上极度严谨。</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">拾壹</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">大运流年：全盘推演</div>
+      <div class="sec-en">LUCK PILLARS · ANNUAL FORTUNE · TRAJECTORY CHART</div>
+      <div class="sec-intro">阳年坤造（甲年女命），大运逆行。从出生日逆推至惊蛰节气，得3岁起运。命运轨迹如同春林中的参天巨木，历经不同气场的风雪淬炼。即将步入北方水运的挑战期，这是对体系化生存能力的最大压测。《三命通会》论大运「大运如流年之主，十年一换，影响命主走向，须精细推演，方能未雨绸缪」。</div>
+    </div>
+  </div>
+
+  <div class="dayun-info-bar">
+    <div class="di-item">
+      <span class="di-label">行运推算</span>
+      <span class="di-val">阳年坤造 · 逆行排运 · 3岁起运（2007年）</span>
+    </div>
+    <span class="di-sep">✦</span>
+    <div class="di-item">
+      <span class="di-label">大运顺序</span>
+      <span class="di-val">丙寅 → 乙丑 → 甲子 → 癸亥 → 壬戌 → 辛酉 → 庚申</span>
+    </div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-title">运势轨迹折线图 · 木火流年巅峰与水运抗压周期（忌神期如实标注）</div>
+    <div class="chart-inner">
+      <canvas id="fortuneChart" role="img" aria-label="命主整体运势轨迹折线图"></canvas>
+    </div>
+  </div>
+
+  <div class="yun-grid">
+    <div class="yun-card" style="border-color:var(--fire);background:rgba(217,92,67,0.06)">
+      <div class="yun-age">第一运 · 幼年期（3-12岁 · 2007-2016）</div>
+      <div class="yun-stem"><span class="c-fire">丙</span><span class="c-wood">寅</span></div>
+      <div class="yun-desc">木火极旺之运（喜神）。早年聪慧异常，学习领悟力极高，深得长辈喜爱。丙寅双双为喜用，原生家庭环境舒适且有上升之势。《三命通会》论「幼运逢吉，则童年无忧，性情活泼，天资超群」。</div>
+      <span class="yun-quality q-great" style="border-color:var(--fire);color:var(--fire);background:rgba(217,92,67,0.1)">早年顺遂</span>
+    </div>
+    <div class="yun-card current" style="border-color:var(--earth);background:rgba(184,163,133,0.08);box-shadow:inset 0 0 32px rgba(184,163,133,0.15)">
+      <div class="yun-age" style="color:var(--earth)">第二运 · 破壁期（13-22岁 · 2017-2026）</div>
+      <div class="yun-stem"><span class="c-wood">乙</span><span class="c-earth">丑</span></div>
+      <div class="yun-desc"><strong>当前大运。</strong>乙木劫财透干，丑土湿土晦火生金。这是极度的现实磨砺期。学业与初期职业充满激烈的同侪竞争（劫财），需要在压力中找到务实变现的路（丑为财库）。《神峰通考》论此「丑土晦火，才华暂藏，然库气聚财，厚积薄发，待时机一到，破库而出，大展宏图」。</div>
+      <span class="yun-quality q-warn" style="border-color:var(--earth);color:var(--earth);background:rgba(184,163,133,0.1)">现实锤炼期</span>
+    </div>
+    <div class="yun-card" style="border-color:var(--water);background:rgba(92,130,166,0.06)">
+      <div class="yun-age">第三运 · 抗压期（23-32岁 · 2027-2036）</div>
+      <div class="yun-stem"><span class="c-wood">甲</span><span class="c-water">子</span></div>
+      <div class="yun-desc"><strong>即将到来的大考！</strong>北方水运到来，子午相冲（冲夫妻宫与伤官）。印星克制才华之火，易感怀才不遇。《滴天髓》任注「水旺火熄，英雄末路，然真金不怕火炼，金既失火之助，不妨深耕自固」。必须收敛锋芒，深耕底层技术与证照资质，切忌裸辞与激进创业。</div>
+      <span class="yun-quality q-warn" style="border-color:var(--water);color:var(--water);background:rgba(92,130,166,0.1)">水旺忌神期</span>
+    </div>
+    <div class="yun-card" style="border-color:var(--water);background:rgba(92,130,166,0.06)">
+      <div class="yun-age">第四运 · 沉淀期（33-42岁 · 2037-2046）</div>
+      <div class="yun-stem"><span class="c-water">癸</span><span class="c-water">亥</span></div>
+      <div class="yun-desc">水势极寒，亥卯半合木局。水生木旺，虽克制火，但转化为极强的内部底盘。《渊海子平》论「癸亥运者，内力积蓄，如冬眠之熊，貌似沉寂，实则蕴藏极大爆发力」。依然是需要稳扎稳打的"体系化生存"阶段，靠团队和平台的力量穿越周期。</div>
+      <span class="yun-quality q-good" style="border-color:var(--water);color:var(--water);background:rgba(92,130,166,0.1)">底盘稳固期</span>
+    </div>
+    <div class="yun-card" style="border-color:var(--earth);background:rgba(184,163,133,0.08)">
+      <div class="yun-age">第五运 · 跨越期（43-52岁 · 2047-2056）</div>
+      <div class="yun-stem"><span class="c-water">壬</span><span class="c-earth">戌</span></div>
+      <div class="yun-desc"><strong>命运的升维爆发点！</strong>戌土财库大开，且卯戌合火局（卯戌六合，化火）。土能制水通关，之前的压抑一扫而空，财富如井喷式积累。《渊海子平》曰「财库开，诸财入，积年之功，一朝而显，富贵双全，名满天下」。</div>
+      <span class="yun-quality q-great" style="border-color:var(--earth);color:var(--earth);background:rgba(184,163,133,0.1)">财富大爆发</span>
+    </div>
+    <div class="yun-card" style="border-color:var(--metal);background:rgba(194,200,209,0.08)">
+      <div class="yun-age">第六运 · 鼎盛期（53-62岁 · 2057-2066）</div>
+      <div class="yun-stem"><span class="c-metal">辛</span><span class="c-metal">酉</span></div>
+      <div class="yun-desc">正官坐正官，酉金直冲月令羊刃（卯酉冲）。此时事业已达顶峰（大官杀制刃），威权极隆，名利双收。《神峰通考》论「官杀制刃，威慑四方，天下知其名，宜居高位以令众」。但需高度防范身体健康剧烈波动，宜主动退居二线，颐养天年。</div>
+      <span class="yun-quality q-great" style="border-color:var(--metal);color:var(--metal);background:rgba(194,200,209,0.1)">威权极隆</span>
+    </div>
+    <div class="yun-card" style="border-color:var(--metal);background:rgba(194,200,209,0.06)">
+      <div class="yun-age">第七运 · 荣退期（63-72岁 · 2067-2076）</div>
+      <div class="yun-stem"><span class="c-metal">庚</span><span class="c-metal">申</span></div>
+      <div class="yun-desc">七杀旺地，虽然已入晚年，但依然是精神矍铄、掌握话语权的长者。庚申金制木有力，岁月将曾经的桀骜磨成了温润的权威。《渊海子平》谓「晚运金旺，岁月从容，福禄绵长，子孙孝顺，安康富足，此乐何极」。</div>
+      <span class="yun-quality q-good" style="border-color:var(--metal);color:var(--metal);background:rgba(194,200,209,0.1)">晚景安康</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">拾贰</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">健康风控与五行调校：旺木烈火的保养指南</div>
+      <div class="sec-en">HEALTH & WELLNESS STRATEGY</div>
+      <div class="sec-intro">木火极旺之局，最怕心火过亢与肝气郁结。《黄帝内经》曰「肝主疏泄，其志在怒，木旺者，肝气多亢；心主血脉，其志在喜，火旺者，心阴易耗」。维持"土金"的制衡，是身心健康与情绪稳定的第一法则。</div>
+    </div>
+  </div>
+  
+  <div class="card" style="border-color:rgba(127,184,122,0.3)">
+    <div class="card-ti" style="color:var(--wood)">内科健康与情绪内耗剖析</div>
+    <p><strong>心血管与神经衰弱（火旺伤阴）：</strong>命局木火通明，脑力转速极快，最容易导致失眠、心悸、多梦以及神经末梢的紧绷。必须警惕长期脑力透支带来的心阴暗耗。《黄帝内经·素问》「心者，君主之官，神明出焉；火旺则心烦不寐，久必耗阴」。</p>
+    <p><strong>肝胆脾胃（木克土）：</strong>羊刃极旺（肝气过盛），一旦情绪得不到发泄，就会直击脾胃（木克土），导致消化系统罢工、胃痛、食欲异常。《黄帝内经》所言「怒伤肝，肝气横逆，必克脾土，主腹胀、纳差、胁痛」。<strong>切忌生气时进食</strong>。</p>
+    <p><strong>眼目与筋骨（木系特质）：</strong>肝开窍于目，木旺命主对屏幕高度依赖的工作方式，极易引发干眼、视疲劳。同时，甲木主筋，高强度用脑后筋脉易见拘紧，定期舒展筋骨（如瑜伽、拉伸）是身心双向调节的良方。</p>
+  </div>
+
+  <div class="oppo-box" style="margin-top:24px;border-color:rgba(184,163,133,0.5)">
+    <h3 style="color:var(--earth);font-size:1.1rem;margin-bottom:16px;">🧘 五行塑体与日常调校策略</h3>
+    <ul class="strat-list">
+      <li><strong>补土润金（降虚火）：</strong>极度推荐规律的力量训练（属土的抗阻训练）以夯实底层气血，以及深呼吸冥想/瑜伽（金主肺气）来平复亢奋的脑神经。饮食上增加根茎类食物（山药、红薯、南瓜），健脾养胃，以土制木。</li>
+      <li><strong>木系养护（顺肝疏泄）：</strong>甲木之性最怕郁结，每日户外绿色环境散步（对应木气）30分钟，是最便宜的疏肝良药。春季尤其注意情绪管理，春为木旺之时，肝气升发，易激动。《黄帝内经》「春三月，此谓发陈，广步于庭，以使志生」。</li>
+      <li><strong>水系物理降温：</strong>在极度焦虑或压力极大的流年，去有水的地方（海边、湖泊）度假，或者培养游泳的习惯，是物理层面最快速的五行急救法。以水克火，暂时压制过亢的心火。</li>
+    </ul>
+  </div>
+
+  <div class="romance-timeline" style="margin-top:28px;margin-bottom:0">
+    <div class="rt-title" style="color:var(--fire)">重大岁运健康危机时间表</div>
+    <div class="rt-items">
+      <div class="rt-item">
+        <div class="rt-line"><div class="rt-dot high"></div><div class="rt-connector"></div></div>
+        <div class="rt-content">
+          <div class="rt-year">2029年 · 己酉鸡年 <span class="rt-tag hot">冲犯羊刃</span></div>
+          <div class="rt-gz">金木血战 · 卯酉相冲</div>
+          <div class="rt-desc">大忌之年！流年太岁酉金直冲月令羊刃卯木。《三命通会》论「羊刃逢冲，必有血光之灾」。极易发生意外金属创伤、车祸或突发性手术。务必遵纪守法，不参与任何极限运动，可主动献血或洗牙以应血光之灾。</div>
+        </div>
+      </div>
+      <div class="rt-item">
+        <div class="rt-line"><div class="rt-dot mid"></div><div class="rt-connector"></div></div>
+        <div class="rt-content">
+          <div class="rt-year">2032年 · 壬子鼠年 <span class="rt-tag warm">子午交冲</span></div>
+          <div class="rt-gz">水火激荡 · 冲克心脉</div>
+          <div class="rt-desc">极寒之水冲克日支心火。《黄帝内经》「水克火，心脉受制，寒伤于内」。易突发心血管不适、严重失眠或免疫力断崖式下跌。需提前调整作息，禁止熬夜透支，增加日照时间（补火）。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-num">拾叁</div>
+    <div class="sec-ti-wrap">
+      <div class="sec-ti">地理风水校准：追寻火土的财富磁场</div>
+      <div class="sec-en">DOMESTIC & INTERNATIONAL GEOGRAPHIC STRATEGY</div>
+      <div class="sec-intro">出生于辽宁沈阳（北方水地），这不仅不是加分项，反而助长了命局不喜的寒水之气。《天玉经》有云「南方离火，主光明与才华；北方坎水，主封藏与内耗」。人生想要彻底爆发，必须向南、向中原核心区进发。</div>
+    </div>
+  </div>
+
+  <div class="map-module">
+    <div class="map-text">
+      <h3>🌏 第一版块：中国核心大区布局</h3>
+      <p>对于此命局而言，向南发展不仅能点燃才华（火），向中西部发展能落袋为安（土金）。《天玉经》论「顺其五行气场，百事皆顺；逆其五行气场，诸事阻滞」。</p>
+      <div class="city-tags">
+        <div class="city-tag fire-tag anchor" data-text="<strong style='color:#F0E1E1'>🔴 南方 (火地) · 才华爆发与爆红区</strong><br><br>中国华南（大湾区、广州、深圳、海南）。<br><br>南方属火，直接引爆伤官才智，是极度利于个人IP打造、创意变现与名望提升的最强阵地。《天玉经》：「离火之方，文章显达，才名远播。」">
+          🔴 大湾区/华南 (火地) — 才华引爆与极致名望
+        </div>
+        <div class="city-tag wood-tag anchor" data-text="<strong style='color:#D8EED5'>🟤 中部/西南 (土旺) · 财富稳固区</strong><br><br>武汉、成都、重庆、郑州。<br><br>土为绝对财星。在这些区域发展，虽然没有南方那么高调耀眼，但吸金能力极强，最适合沉淀核心资产与安居乐业。《天玉经》：「坤土之地，财源广进，积累丰厚。」">
+          🟤 华中/西南 (土地) — 疯狂吸金与稳健置产
+        </div>
+        <div class="city-tag metal-tag anchor" data-text="<strong style='color:#C8D8C5'>⚪ 华东/北方 (木水忌地) · 压力与内耗区</strong><br><br>东北家乡、京津冀。<br><br>北方水寒灭火，家乡对你而言犹如温柔的牢笼，极易引发抑郁内耗，阻断才华发挥。必须脱离舒适区南下。《天玉经》：「坎水之地，英才沉郁，难展所长。」">
+          ⚪ 东北/华北 (水木忌地) — 严重压抑，必须远离
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-module">
+    <div class="map-text">
+      <h3>✈️ 第二版块：全球视野与高维锚点</h3>
+      <p style="margin-bottom:16px">若有志于海外发展，区域的选择将对命运杠杆产生千万级的偏差。</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+        <div style="background:rgba(217,92,67,0.05);border:1px solid rgba(217,92,67,0.3);padding:20px;border-radius:6px">
+          <strong style="color:var(--fire);font-size:0.95rem;display:block;margin-bottom:8px">🌏 南半球/赤道火旺地（S级推荐）</strong>
+          <p style="font-size:0.85rem;color:rgba(200,230,195,0.85);line-height:1.8">代表区域：新加坡、澳洲、新西兰、东南亚。<br>天然的超级火阵！对于亟需木火通明发力的命主，这些地方是天然的外挂加速器，事业极其容易借势腾飞，才华得以充分施展。</p>
+        </div>
+        <div style="background:rgba(184,163,133,0.05);border:1px solid rgba(184,163,133,0.3);padding:20px;border-radius:6px">
+          <strong style="color:var(--earth);font-size:0.95rem;display:block;margin-bottom:8px">🌏 北美中西部（A级推荐）</strong>
+          <p style="font-size:0.85rem;color:rgba(200,230,195,0.85);line-height:1.8">代表区域：美国加州（阳光火土）、德州。<br>阳光充沛的西部与南部带土金之气，既能发挥创意（加州科技/传媒），又能实现极高的商业溢价，土金相辅，财富双旺。</p>
+        </div>
+        <div style="background:rgba(92,130,166,0.05);border:1px solid rgba(92,130,166,0.3);padding:20px;border-radius:6px">
+          <strong style="color:rgba(200,230,195,0.6);font-size:0.95rem;display:block;margin-bottom:8px">🌏 北美东岸/西欧（避让区）</strong>
+          <p style="font-size:0.85rem;color:rgba(200,230,195,0.6);line-height:1.8">代表区域：英国、北欧、加拿大东部、纽约。<br>气候极寒，金水肆虐。在这些地方会感到空前的孤独、才智受限以及极度高昂的生活与情绪成本，非短暂进修切勿久留。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="verdict">
+  <div class="verdict-title-wrapper" style="display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:36px">
+    <svg width="110" height="50" viewBox="0 0 330 120" style="opacity:0.85;filter:drop-shadow(0 0 12px rgba(109,181,106,0.45))">
+      <path d="M20 20 Q80 40 160 60 Q220 80 300 50" stroke="rgba(168,212,163,0.8)" stroke-width="2" fill="none"/>
+      <path d="M30 30 Q90 55 170 70 Q230 85 305 60" stroke="rgba(127,184,122,0.5)" stroke-width="1.5" fill="none"/>
+      <ellipse cx="160" cy="60" rx="6" ry="3" fill="rgba(109,181,106,0.7)" transform="rotate(-15 160 60)"/>
+      <ellipse cx="100" cy="48" rx="5" ry="2.5" fill="rgba(109,181,106,0.5)" transform="rotate(-10 100 48)"/>
+      <ellipse cx="220" cy="72" rx="5" ry="2.5" fill="rgba(109,181,106,0.5)" transform="rotate(-20 220 72)"/>
+    </svg>
+    <div class="verdict-kw" style="margin-bottom:0">木火通明</div>
+    <svg width="110" height="50" viewBox="0 0 330 120" style="opacity:0.85;filter:drop-shadow(0 0 12px rgba(109,181,106,0.45));transform:scaleX(-1)">
+      <path d="M20 20 Q80 40 160 60 Q220 80 300 50" stroke="rgba(168,212,163,0.8)" stroke-width="2" fill="none"/>
+      <path d="M30 30 Q90 55 170 70 Q230 85 305 60" stroke="rgba(127,184,122,0.5)" stroke-width="1.5" fill="none"/>
+      <ellipse cx="160" cy="60" rx="6" ry="3" fill="rgba(109,181,106,0.7)" transform="rotate(-15 160 60)"/>
+      <ellipse cx="100" cy="48" rx="5" ry="2.5" fill="rgba(109,181,106,0.5)" transform="rotate(-10 100 48)"/>
+      <ellipse cx="220" cy="72" rx="5" ry="2.5" fill="rgba(109,181,106,0.5)" transform="rotate(-20 220 72)"/>
+    </svg>
+  </div>
+  <div class="verdict-body">
+    参天巨木，本就无畏风雨；羊刃当权，注定破茧成蝶。<br>
+    你的灵魂中燃烧着颠覆世俗的文明之火（伤官），<br>
+    它曾让你在陈规旧律中感到格格不入，却也是你征服世界的绝对武器。<br>
+    《滴天髓》有言：「甲木参天，脱胎要火」——<br>
+    不要畏惧将自己抛入烈火淬炼的熔炉中，<br>
+    只要学会用务实的土壤承载野心，用世俗的规则修剪锋芒，<br>
+    你必将以最傲人的姿态，成就一方稳若泰山的财富帝国。
+  </div>
+  <div class="verdict-divider"></div>
+  <div class="verdict-seal">
+    <div class="verdict-seal-main">命盘深度解析 · ZenCode VIP</div>
+    <div class="verdict-seal-sub">典藏融合版 · 甲申丁卯甲午辛未</div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-logo">ZenCode</div>
+  <div class="footer-txt">
+    本报告依据八字原局五行生克推演精算而成<br>
+    引经：《穷通宝鉴》《滴天髓》《三命通会》《渊海子平》《子平真诠》《神峰通考》<br>
+    仅供命主个人参考，不构成任何具体投资、医学、法律决策建议
+  </div>
+</div>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+/* ══ 纸纹 canvas ══ */
+(function(){
+  const cv=document.getElementById('paperCanvas'),ctx=cv.getContext('2d');
+  cv.width=Math.min(innerWidth,1920);cv.height=Math.min(innerHeight,1080);
+  const img=ctx.createImageData(cv.width,cv.height),d=img.data;
+  for(let i=0;i<d.length;i+=4){const n=Math.random()*10;d[i]=8+n;d[i+1]=18+n;d[i+2]=10+n;d[i+3]=255;}
+  ctx.putImageData(img,0,0);
+  ctx.strokeStyle='rgba(100,180,90,0.018)';ctx.lineWidth=1;
+  for(let y=0;y<cv.height;y+=22){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+  cv.style.width='100vw';cv.style.height='100vh';
+})();
+
+/* ══ 柳枝DOM层 ══ */
+(function(){
+  const layer=document.getElementById('willowLayer');
+  const W=innerWidth;
+  // 生成柳枝组 (6-10根)
+  const branchCount=Math.min(10,Math.max(6,Math.floor(W/140)));
+  for(let i=0;i<branchCount;i++){
+    const branch=document.createElement('div');
+    branch.className='willow-branch';
+    const left=Math.random()*105-5;
+    const ra=(Math.random()*8-4).toFixed(1);
+    const rb=(Math.random()*10-2).toFixed(1);
+    const sw=(4+Math.random()*3).toFixed(1);
+    const sd=(Math.random()*3).toFixed(1);
+    branch.style.cssText=`left:${left}%;--ra:${ra}deg;--rb:${rb}deg;--sw:${sw}s;--sd:${sd}s`;
+    // 每根主枝下垂多条细丝
+    const strandCount=Math.floor(6+Math.random()*8);
+    const branchHeight=Math.floor(120+Math.random()*200);
+    // 主枝干 SVG
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('width','2');svg.setAttribute('height',branchHeight);
+    svg.style.cssText='display:block;margin:0 auto';
+    const trunk=document.createElementNS('http://www.w3.org/2000/svg','line');
+    trunk.setAttribute('x1','1');trunk.setAttribute('y1','0');trunk.setAttribute('x2','1');trunk.setAttribute('y2',branchHeight);
+    trunk.setAttribute('stroke',`rgba(80,140,75,${0.25+Math.random()*0.3})`);
+    trunk.setAttribute('stroke-width','1.5');svg.appendChild(trunk);
+    branch.appendChild(svg);
+    // 细垂丝
+    for(let j=0;j<strandCount;j++){
+      const strand=document.createElement('div');
+      strand.className='willow-strand';
+      const startY=Math.random()*branchHeight;
+      const height=Math.floor(60+Math.random()*180);
+      const offset=(Math.random()*24-12).toFixed(0);
+      const ds=(2+Math.random()*3).toFixed(1);
+      const dd=(Math.random()*2.5).toFixed(1);
+      const sk=(Math.random()*6-3).toFixed(1);
+      const sr=(Math.random()*4-2).toFixed(1);
+      const green=`rgba(${70+Math.floor(Math.random()*60)},${140+Math.floor(Math.random()*60)},${65+Math.floor(Math.random()*40)},${0.35+Math.random()*0.45})`;
+      strand.style.cssText=`
+        position:absolute;top:${startY}px;left:calc(50% + ${offset}px);
+        height:${height}px;background:linear-gradient(180deg,${green},transparent);
+        --ds:${ds}s;--dd:${dd}s;--sk:${sk}deg;--sr:${sr}deg;
+        border-radius:0 0 2px 2px;transform-origin:top center;
+      `;
+      // 叶片点
+      const leafCount=Math.floor(2+Math.random()*4);
+      for(let k=0;k<leafCount;k++){
+        const leaf=document.createElement('div');
+        const ly=Math.floor(Math.random()*height);
+        const lrot=(Math.random()*30-15).toFixed(0);
+        const leafGreen=`rgba(${80+Math.floor(Math.random()*50)},${150+Math.floor(Math.random()*60)},${70+Math.floor(Math.random()*40)},${0.6+Math.random()*0.3})`;
+        leaf.style.cssText=`position:absolute;top:${ly}px;left:-3px;width:8px;height:4px;background:${leafGreen};border-radius:50% 50% 50% 0;transform:rotate(${lrot}deg)`;
+        strand.appendChild(leaf);
+      }
+      branch.appendChild(strand);
+    }
+    layer.appendChild(branch);
+  }
+
+  // 飘落叶片
+  const leafColors=['rgba(80,160,70,0.7)','rgba(100,190,85,0.6)','rgba(120,200,100,0.65)','rgba(60,140,55,0.55)','rgba(180,220,100,0.5)'];
+  for(let i=0;i<22;i++){
+    const lp=document.createElement('div');
+    lp.className='leaf-particle';
+    const lx=(Math.random()*60-30).toFixed(0);
+    const dur=(8+Math.random()*12).toFixed(1);
+    const delay=(Math.random()*10).toFixed(1);
+    lp.style.cssText=`
+      left:${Math.random()*100}%;
+      top:-10px;
+      background:${leafColors[Math.floor(Math.random()*leafColors.length)]};
+      --lx:${lx}px;
+      animation-duration:${dur}s;
+      animation-delay:${delay}s;
+      transform:rotate(${Math.floor(Math.random()*45)}deg);
+    `;
+    layer.appendChild(lp);
+  }
+
+  // 光斑
+  for(let i=0;i<8;i++){
+    const dp=document.createElement('div');
+    dp.className='light-dapple';
+    const size=Math.floor(80+Math.random()*200);
+    const dur=(4+Math.random()*5).toFixed(1);
+    const dof=(Math.random()*4).toFixed(1);
+    dp.style.cssText=`
+      left:${Math.random()*90}%;top:${Math.random()*80}%;
+      width:${size}px;height:${size}px;
+      --dp:${dur}s;--dof:${dof}s;
+    `;
+    layer.appendChild(dp);
+  }
+})();
+
+/* ══ 葱郁树木背景 ══ */
+(function(){
+  const cv=document.getElementById('cvBg'),ctx=cv.getContext('2d');
+  let W,H,T=0;
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+  window.addEventListener('resize',resize);
+
+  function drawCanopy(cx, cy, r, phase, color) {
+      const osc = Math.sin(T * 0.005 + phase) * 15;
+      ctx.beginPath();
+      ctx.arc(cx + osc, cy, r, 0, Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+  }
+
+  function frame(){
+    T++;ctx.clearRect(0,0,W,H);
+    const bgGrad=ctx.createLinearGradient(0,0,0,H);
+    bgGrad.addColorStop(0,'#0A1A10');bgGrad.addColorStop(1,'#040805');
+    ctx.fillStyle=bgGrad;ctx.fillRect(0,0,W,H);
+
+    // 绘制远景树林轮廓
+    ctx.fillStyle = '#0D2214';
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for(let i=0; i<=W; i+=50){
+        ctx.lineTo(i, H*0.65 - Math.sin(i*0.01)*50 + Math.cos(i*0.03)*20);
+    }
+    ctx.lineTo(W, H);
+    ctx.fill();
+
+    // 绘制主干
+    ctx.fillStyle = '#060C08';
+    ctx.fillRect(W*0.15, H*0.4, 40, H*0.6);
+    ctx.fillRect(W*0.8, H*0.3, 60, H*0.7);
+    ctx.fillRect(W*0.5, H*0.5, 30, H*0.5);
+
+    // 绘制葱郁的树冠交叠
+    drawCanopy(W*0.15, H*0.2, 250, 0, 'rgba(20, 50, 30, 0.6)');
+    drawCanopy(W*0.35, H*0.1, 300, 2, 'rgba(25, 60, 35, 0.5)');
+    drawCanopy(W*0.85, H*0.15, 350, 4, 'rgba(18, 45, 25, 0.6)');
+    drawCanopy(W*0.65, -50, 400, 1, 'rgba(30, 70, 40, 0.4)');
+
+    // 浮动光斑（林间透光）
+    ctx.globalCompositeOperation = 'screen';
+    for(let i=0; i<15; i++) {
+       let px = (Math.sin(i*123.45) * 0.5 + 0.5) * W;
+       let py = (Math.cos(i*321.45) * 0.5 + 0.5) * H;
+       let r = 20 + Math.sin(T*0.02 + i)*10;
+       let alpha = 0.05 + Math.sin(T*0.01 + i)*0.03;
+       ctx.beginPath();
+       ctx.arc(px, py + Math.sin(T*0.01)*30, r, 0, Math.PI*2);
+       ctx.fillStyle = `rgba(140, 200, 120, ${alpha})`;
+       ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    requestAnimationFrame(frame);
+  }
+  resize();frame();
+})();
+
+/* ══ 森林底部光晕 ══ */
+(function(){
+  const cv=document.getElementById('cvForest'),ctx=cv.getContext('2d');
+  let W,H,T=0;
+  function resize(){W=cv.width=innerWidth;H=cv.height=Math.round(innerHeight*0.55);}
+  window.addEventListener('resize',resize);
+  function draw(){
+    T+=0.004;ctx.clearRect(0,0,W,H);
+    // 深林雾气层
+    for(let w=0;w<6;w++){
+      ctx.save();ctx.globalCompositeOperation='screen';
+      ctx.beginPath();ctx.moveTo(0,H);
+      const pts=Math.floor(W/100)+2,step=W/(pts-1);
+      for(let i=0;i<pts;i++){
+        const x=i*step;
+        const noise=Math.sin((i*5.3+w*9.7)*3.8+T*(w*0.6+0.8));
+        const y=H*(0.25+w*0.1)-Math.abs(noise)*H*0.22;
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W,H);ctx.closePath();
+      const r1=`rgba(${30+w*15},${80+w*20},${25+w*10},${0.04+w*0.012})`;
+      const r2=`rgba(${50+w*10},${120+w*15},${40+w*8},${0.03+w*0.01})`;
+      ctx.fillStyle=w%2===0?r1:r2;
+      ctx.strokeStyle=`rgba(80,160,70,${0.08+w*0.03})`;ctx.lineWidth=1.2;
+      ctx.fill();ctx.stroke();
+      ctx.restore();
+    }
+    // 晨光射线（从顶部射下）
+    for(let i=0;i<5;i++){
+      const px=W*(0.1+i*0.22);const pulse=Math.sin(T*1.2+i)*0.4+0.6;
+      ctx.save();ctx.globalAlpha=0.06*pulse;
+      const gr=ctx.createLinearGradient(px,0,px+80,H);
+      gr.addColorStop(0,'rgba(180,230,120,0.8)');gr.addColorStop(1,'rgba(180,230,120,0)');
+      ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(px-20,0);ctx.lineTo(px+100,0);ctx.lineTo(px+180,H);ctx.lineTo(px+60,H);ctx.closePath();ctx.fill();ctx.restore();
+    }
+    // 顶部渐隐
+    const fade=ctx.createLinearGradient(0,0,0,H*0.35);
+    fade.addColorStop(0,'rgba(6,12,8,1)');fade.addColorStop(1,'rgba(6,12,8,0)');
+    ctx.fillStyle=fade;ctx.fillRect(0,0,W,H*0.35);
+    requestAnimationFrame(draw);
+  }
+  resize();draw();
+})();
+
+/* ══ 全局 tooltip ══ */
+const tooltip=document.getElementById('global-tooltip');
+function showTooltip(html,x,y){
+  tooltip.innerHTML=html;
+  const tx=Math.min(x+16,window.innerWidth-300),ty=Math.min(y+16,window.innerHeight-200);
+  tooltip.style.left=tx+'px';tooltip.style.top=ty+'px';tooltip.classList.add('active');
+}
+function hideTooltip(){tooltip.classList.remove('active');}
+document.addEventListener('mouseover',e=>{const a=e.target.closest('.anchor');if(a)showTooltip(a.getAttribute('data-text'),e.clientX,e.clientY);});
+document.addEventListener('mousemove',e=>{const a=e.target.closest('.anchor');if(a){tooltip.style.left=Math.min(e.clientX+16,window.innerWidth-300)+'px';tooltip.style.top=Math.min(e.clientY+16,window.innerHeight-200)+'px';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.anchor'))hideTooltip();});
+
+/* ══ 五行矩阵 canvas ══ */
+(function(){
+  const cv=document.getElementById('wxCanvas');if(!cv)return;
+  const ctx=cv.getContext('2d');let W,H,T=0,hovered=-1;
+  const elements=[
+    {name:'木',label:'木·日主/比劫',color:'#6DB56A',power:35,x:0,y:0,r:0,desc:'【极强/羊刃】日主甲木坐月令羊刃，生命力惊人。代表极强的自我意志和不服输的刚毅性格。《穷通宝鉴》：「二月甲木，木气最旺，得令当权。」'},
+    {name:'火',label:'火·伤官',color:'#D95C43',power:30,x:0,y:0,r:0,desc:'【喜用/才华】木火通明，伤官吐秀。是释放才华、颠覆传统、获取世俗成功的绝对武器。《三命通会》：「木火通明，文章盖世。」'},
+    {name:'土',label:'土·财星',color:'#B8A385',power:15,x:0,y:0,r:0,desc:'【喜用/桥梁】化解伤官见官的危机（火生土，土生金），也是最终稳固财富底盘的关键。午未合土，才华顺势落地变现。'},
+    {name:'金',label:'金·官杀',color:'#C2C8D1',power:20,x:0,y:0,r:0,desc:'【喜用/修剪】辛金正官与申金七杀。如同剪刀修剪茂盛的杂木，赋予秩序感和社会地位。《神峰通考》：「官杀制刃，威权极隆。」'},
+    {name:'水',label:'水·印星',color:'#5C82A6',power:0,x:0,y:0,r:0,desc:'【忌神/缺席】原局无明水，幸免了水多灭火的灾难。大运逢水需防抑郁内耗。《滴天髓》：「火弱逢水，其光必灭。」'}
+  ];
+  const rels=[[0,1,false],[1,2,false],[2,3,false],[3,4,false],[4,0,false],[0,2,true],[2,4,true],[4,1,false],[1,3,true],[3,0,true]];
+  function resize(){
+    const rect=cv.getBoundingClientRect();const dpr=devicePixelRatio||1;
+    W=cv.width=rect.width*dpr;
+    const ch=cv.parentElement&&cv.parentElement.offsetWidth<480?260:320;
+    H=cv.height=ch*dpr;cv.style.height=ch+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const rw=rect.width,cx=rw/2,cy=ch/2,rad=Math.min(rw,ch)*0.31;
+    elements.forEach((e,i)=>{const a=i*(Math.PI*2/5)-Math.PI/2;e.x=cx+Math.cos(a)*rad;e.y=cy+Math.sin(a)*rad;e.r=Math.sqrt(e.power)*3.5+13;});
+  }
+  function draw(){
+    const rw=cv.width/(devicePixelRatio||1),ch=cv.height/(devicePixelRatio||1);
+    ctx.clearRect(0,0,rw,ch);
+    rels.forEach(([f,t,ke])=>{
+      const a=elements[f],b=elements[t];const pulse=Math.sin(T*0.03+(f+t))*0.3+0.7;
+      ctx.save();ctx.globalAlpha=0.42*pulse;ctx.strokeStyle=ke?'#D95C43':'#7FB87A';ctx.lineWidth=ke?1.8:1.3;
+      if(f===1&&t===3){ctx.strokeStyle='#D95C43';ctx.lineWidth=3;ctx.globalAlpha=0.8;}
+      ctx.setLineDash(ke?[6,5]:[4,6]);ctx.lineDashOffset=-T*0.6;
+      const dx=b.x-a.x,dy=b.y-a.y,dist=Math.sqrt(dx*dx+dy*dy);
+      const sx=a.x+dx/dist*a.r,sy=a.y+dy/dist*a.r,ex=b.x-dx/dist*b.r,ey=b.y-dy/dist*b.r;
+      ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);ctx.stroke();
+      const angle=Math.atan2(ey-sy,ex-sx);ctx.globalAlpha=0.62*pulse;ctx.setLineDash([]);ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-10*Math.cos(angle-0.4),ey-10*Math.sin(angle-0.4));ctx.moveTo(ex,ey);ctx.lineTo(ex-10*Math.cos(angle+0.4),ey-10*Math.sin(angle+0.4));ctx.stroke();
+      ctx.restore();
+    });
+    elements.forEach((e,i)=>{
+      const pulse=Math.sin(T*0.04+i*1.2)*0.05+1,isHov=hovered===i;
+      ctx.save();if(isHov){ctx.shadowColor=e.color;ctx.shadowBlur=22;}
+      const grd=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r*pulse*2);
+      grd.addColorStop(0,e.color+'28');grd.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalAlpha=isHov?1:0.6;ctx.fillStyle=grd;ctx.beginPath();ctx.arc(e.x,e.y,e.r*pulse*2,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=isHov?1:0.88;
+      ctx.fillStyle=e.color+'2A';ctx.strokeStyle=e.color;ctx.lineWidth=isHov?2.5:1.5;
+      ctx.beginPath();ctx.arc(e.x,e.y,e.r*pulse,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.globalAlpha=1;ctx.fillStyle='#E2EDE0';
+      ctx.font=`bold ${e.r*0.82}px Ma Shan Zheng,serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.name,e.x,e.y);
+      ctx.font='12px Noto Sans SC,sans-serif';ctx.fillStyle=e.color;ctx.globalAlpha=0.88;ctx.fillText(e.power+'%',e.x,e.y+e.r+14);
+      ctx.restore();
+    });
+  }
+  function getHitIndex(mx,my){let hit=-1;elements.forEach((el,i)=>{const dx=mx-el.x,dy=my-el.y;if(Math.sqrt(dx*dx+dy*dy)<el.r+12)hit=i;});return hit;}
+  cv.addEventListener('mousemove',e=>{
+    const rect=cv.getBoundingClientRect();const mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    const hit=getHitIndex(mx,my);hovered=hit;
+    if(hit>=0){const el=elements[hit];showTooltip(`<strong style="color:${el.color};font-size:1rem;display:block;margin-bottom:6px">${el.label}</strong>${el.desc}`,e.clientX,e.clientY);}else hideTooltip();
+    cv.style.cursor=hit>=0?'pointer':'default';
+  });
+  cv.addEventListener('mouseleave',()=>{hovered=-1;hideTooltip();});
+  cv.addEventListener('touchstart',e=>{
+    e.preventDefault();const touch=e.touches[0];const rect=cv.getBoundingClientRect();
+    const mx=touch.clientX-rect.left,my=touch.clientY-rect.top;const hit=getHitIndex(mx,my);
+    hovered=hit;if(hit>=0){const el=elements[hit];showTooltip(`<strong style="color:${el.color};font-size:1rem;display:block;margin-bottom:6px">${el.label}</strong>${el.desc}`,touch.clientX,touch.clientY);}
+  },{passive:false});
+  cv.addEventListener('touchend',()=>{hovered=-1;setTimeout(hideTooltip,1500);});
+  function loop(){T++;draw();requestAnimationFrame(loop);}
+  const ro=new ResizeObserver(()=>{ctx.setTransform(1,0,0,1,0,0);resize();});
+  ro.observe(cv);resize();loop();
+})();
+
+/* ══ 运势折线图 ══ */
+(function(){
+  const canvas=document.getElementById('fortuneChart');
+  if(!canvas||typeof Chart==='undefined')return;
+  const data=[
+    {yr:2007,lbl:'丙寅运始',score:8.5,desc:'3岁起运。丙火食神透出，木火极旺。早年聪慧，学习领悟力强，深得长辈喜爱，顺利起航。《三命通会》：幼运逢吉，天资超群。'},
+    {yr:2017,lbl:'乙丑大运★当前',score:6.5,desc:'13岁进入。劫财乙木见丑土财库。同侪竞争激烈，学业与初期职业充满现实锤炼，是脱离舒适区的关键破壁期。'},
+    {yr:2027,lbl:'甲子大运',score:5.5,desc:'23岁。甲木比肩，子水正印。子午相冲（忌神冲用神），印星克制才华。此十年需稳守底盘，深耕技艺，防大动。'},
+    {yr:2037,lbl:'癸亥大运',score:6.0,desc:'33岁。水势极寒，亥卯半合木局虽化解部分水患，然仍是需要稳扎稳打的体系化生存阶段，靠团队力量穿越周期。'},
+    {yr:2047,lbl:'壬戌大运 ★',score:9.2,desc:'43岁命运爆发点！戌土财库大开，卯戌合火局。土能制水通关，财富如井喷式积累，确立极高社会地位，名利双收。'},
+    {yr:2057,lbl:'辛酉大运 ★★',score:9.5,desc:'53岁正官坐正官。大官杀制刃，事业威权达到极顶。名望、地位全面封顶，《神峰通考》：官杀制刃，威慑四方。'},
+    {yr:2067,lbl:'庚申大运',score:8.8,desc:'63岁荣退期。七杀有力制化木局，晚年安泰，受人敬仰。《渊海子平》：晚景金旺，福禄绵长，安康富足。'}
+  ];
+  const nowIdx=1;
+  const customPlugin={
+    id:'customLine',
+    afterEvent:(chart,args)=>{
+      const{event}=args;
+      if(event.type==='mouseout'){hideTooltip();return;}
+      if(event.type!=='mousemove')return;
+      const pts=chart.getElementsAtEventForMode(event,'nearest',{intersect:false},true);
+      if(pts.length){
+        const i=pts[0].index,d=data[i];
+        showTooltip(
+          `<strong style="color:#A8D4A3;font-size:0.95rem;display:block;margin-bottom:6px">${d.yr}年 · ${d.lbl}</strong><span style="color:#D95C43;font-weight:600">综合势能：${d.score.toFixed(1)}</span><br><span style="color:rgba(200,230,195,0.88);font-size:0.8rem;line-height:1.7;display:inline-block;margin-top:6px">${d.desc}</span>`,
+          chart.canvas.getBoundingClientRect().left+event.x+18,
+          chart.canvas.getBoundingClientRect().top+event.y-90
+        );
+      }else hideTooltip();
+    },
+    afterDraw:(chart)=>{
+      if(nowIdx<0)return;
+      const pt=chart.getDatasetMeta(0).data[nowIdx];
+      const c2=chart.ctx,{top,bottom}=chart.chartArea;
+      c2.save();c2.setLineDash([4,4]);c2.strokeStyle='rgba(127,184,122,0.8)';c2.lineWidth=1.5;
+      c2.beginPath();c2.moveTo(pt.x,top);c2.lineTo(pt.x,bottom);c2.stroke();
+      c2.fillStyle='rgba(168,212,163,0.95)';c2.font='bold 11px Noto Sans SC';c2.textAlign='center';
+      c2.fillText('▼ 当前 乙丑',pt.x,top-10);c2.restore();
+    }
+  };
+  new Chart(canvas,{
+    type:'line',
+    data:{
+      labels:data.map(d=>d.yr+''),
+      datasets:[{
+        label:'势能指数',
+        data:data.map(d=>d.score),
+        borderColor:'#7FB87A',
+        backgroundColor:(ctx)=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height);
+          g.addColorStop(0,'rgba(109,181,106,0.38)');g.addColorStop(1,'rgba(109,181,106,0.02)');return g;
+        },
+        borderWidth:2,fill:true,tension:0.4,
+        pointBackgroundColor:data.map(d=>d.yr===2057?'#D95C43':'#0C1610'),
+        pointBorderColor:data.map((d,i)=>{
+          if(d.yr===2057)return'#F0E1E1';
+          if(i===nowIdx)return'rgba(168,212,163,0.9)';
+          return'rgba(127,184,122,0.8)';
+        }),
+        pointRadius:data.map((d,i)=>d.yr===2057?7:(i===nowIdx?6:4)),
+        pointHoverRadius:8,
+        pointBorderWidth:data.map((d,i)=>d.yr===2057?2.5:(i===nowIdx?2.5:1.5))
+      }]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{enabled:false}},
+      scales:{
+        x:{grid:{color:'rgba(127,184,122,0.06)'},ticks:{color:'rgba(200,230,195,0.5)',font:{family:'Noto Sans SC',size:10},maxRotation:45,autoSkip:true,maxTicksLimit:8},border:{display:false}},
+        y:{min:2,max:10.5,grid:{color:'rgba(127,184,122,0.06)'},ticks:{color:'rgba(200,230,195,0.5)',font:{family:'Noto Sans SC',size:10},stepSize:1},border:{display:false}}
+      }
+    },
+    plugins:[customPlugin]
+  });
+})();
+
+/* ══ 音效系统（自然林间树叶沙沙声） ══ */
+let audioCtx=null,audioReady=false,audSrc=null;
+function getAudioCtx(){const AC=window.AudioContext||window.webkitAudioContext;if(!audioCtx)audioCtx=new AC();return audioCtx;}
+function playForestAmbience(){
+  const ctx=getAudioCtx();if(ctx.state==='suspended')ctx.resume();if(audSrc)try{audSrc.stop()}catch(e){}
+  const master=ctx.createGain();master.gain.setValueAtTime(0,ctx.currentTime);master.gain.linearRampToValueAtTime(0.4,ctx.currentTime+3);master.connect(ctx.destination);
+
+  // 粉红噪声生成器（模拟树叶沙沙声）
+  const bufSz=ctx.sampleRate*4,buf=ctx.createBuffer(1,bufSz,ctx.sampleRate),bd=buf.getChannelData(0);
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0;
+  for(let i=0;i<bufSz;i++){
+    let white=Math.random()*2-1;
+    b0=0.99886*b0+white*0.0555179;b1=0.99332*b1+white*0.0750759;
+    b2=0.96900*b2+white*0.1538520;b3=0.86650*b3+white*0.3104856;
+    b4=0.55000*b4+white*0.5329522;b5=-0.7616*b5-white*0.0168980;
+    bd[i]=(b0+b1+b2+b3+b4+b5+white*0.5362)*0.04;
+  }
+  const leaves=ctx.createBufferSource();leaves.buffer=buf;leaves.loop=true;
+
+  // 阵风带通滤波器
+  const windBp=ctx.createBiquadFilter();windBp.type='bandpass';windBp.Q.value=0.5;
+  const windLfo=ctx.createOscillator();windLfo.type='sine';windLfo.frequency.value=0.08;
+  const windLfoG=ctx.createGain();windLfoG.gain.value=800;
+  windLfo.connect(windLfoG);windLfoG.connect(windBp.frequency);
+  windBp.frequency.value=1200; // 基础频率
+  windLfo.start();
+
+  // 阵风音量控制
+  const volLfo=ctx.createOscillator();volLfo.type='sine';volLfo.frequency.value=0.05;
+  const volLfoG=ctx.createGain();volLfoG.gain.value=0.3;
+  const windVol=ctx.createGain();windVol.gain.value=0.4;
+  volLfo.connect(volLfoG);volLfoG.connect(windVol.gain);
+  volLfo.start();
+
+  leaves.connect(windBp);windBp.connect(windVol);windVol.connect(master);leaves.start();
+
+  // 林间空灵感点缀（间歇高频）
+  const birdTimer=setInterval(()=>{
+    if(Math.random()>0.5){
+      const b=ctx.createOscillator(),bg=ctx.createGain();
+      b.type='sine';const bf=1800+Math.random()*1500;
+      b.frequency.setValueAtTime(bf,ctx.currentTime);
+      b.frequency.exponentialRampToValueAtTime(bf*0.8,ctx.currentTime+0.2);
+      bg.gain.setValueAtTime(0,ctx.currentTime);bg.gain.linearRampToValueAtTime(0.04,ctx.currentTime+0.05);bg.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.4);
+      b.connect(bg);bg.connect(master);b.start();b.stop(ctx.currentTime+0.5);
+    }
+  },4000);
+
+  audSrc={stop:()=>{try{leaves.stop();windLfo.stop();volLfo.stop();clearInterval(birdTimer);}catch(e){}}};
+}
+
+const abtn=document.getElementById('audio-btn'),ahint=document.getElementById('audio-hint'),ahintClose=document.getElementById('audio-hint-close');
+if(ahintClose){ahintClose.addEventListener('click',e=>{e.stopPropagation();ahint.style.display='none';});}
+abtn.addEventListener('click',()=>{
+  if(!audioReady){
+    audioReady=true;if(ahint)ahint.style.display='none';
+    abtn.textContent='♫';abtn.title='点击暂停音效';
+    playForestAmbience();
+  }else{
+    const c=getAudioCtx();
+    if(c.state==='running'){c.suspend();abtn.textContent='♪';abtn.title='点击播放沉浸音效';}
+    else{c.resume();abtn.textContent='♫';abtn.title='点击暂停音效';}
+  }
+});
+
+/* ══ 滚动进场动画 ══ */
+if('IntersectionObserver' in window){
+  const obs=new IntersectionObserver(en=>{
+    en.forEach(e=>{
+      if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target);}
+    });
+  },{threshold:0.04});
+  document.querySelectorAll('.card,.yun-card,.ly-card,.ss-item,.romance-box,.wealth-tier,.wl-item,.ws-item,.oppo-box,.warn-box,.birth-bar,.wx-canvas-wrap,.chart-wrap,.map-module,.bone-wrap,.pillar,.city-tag,.dayun-info-bar,.rt-item,.tg-chart-box,.hl-fire,.authority-box,.major-card,.wx-power-card,.wx-sec-title').forEach(el=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.85s cubic-bezier(0.2,0.8,0.2,1),transform 0.85s cubic-bezier(0.2,0.8,0.2,1)';
+    obs.observe(el);
+  });
+}
+</script>
+</body>
+</html>
